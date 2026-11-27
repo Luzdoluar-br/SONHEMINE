@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.cache_blocos/
+node_modules/
+_saida/
+_render/

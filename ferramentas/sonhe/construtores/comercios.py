@@ -1,0 +1,1 @@
+"""02 — COMÉRCIOS (SHOP_001 … SHOP_025)."""
