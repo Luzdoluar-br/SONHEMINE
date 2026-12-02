@@ -51,4 +51,4 @@ python ../ANUBIS/tools/organizar_servidor.py --restaurar <backup>.json --guild 1
 ## Pontos que ficaram como estão
 - `geral` está escondido para o @everyone (e é o canal de mensagens do sistema do servidor).
 - `coordenadas`, `conflitos`, `trocas` e `relatórios-de-campo` só fazem sentido com o mundo aberto.
-- Os cargos `📼 Aviso: Registros` e `🚪 Aviso: Passagens` não têm onde ser escolhidos (falta um painel de autocargo).
+- Os cargos `📼 Aviso: Registros` e `🚪 Aviso: Passagens` são escolhidos num painel de botões que o comando `/setup` do bot publica (botão «Painel de avisos»). Até alguém usar o `/setup`, continuam sem onde ser escolhidos.

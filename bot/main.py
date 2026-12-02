@@ -33,6 +33,7 @@ COGS = [
     "cogs.status",
     "cogs.vinculacao",
     "cogs.bridge",
+    "cogs.setup",
 ]
 
 _sincronizado = False

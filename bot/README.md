@@ -27,6 +27,16 @@ Cópia do bot que atende o servidor SONHE (XP, Statz, perfil, Mines, casamento, 
 4. No portal do Discord, deixe ligados os intents **Server Members** e **Message Content**.
 5. Confira os logs: o bot deve registrar os comandos e a bridge deve subir na `PORT`.
 
+## /setup (só Direção)
+Menu efêmero com botões (administrador do Discord, cargo ANÚBIS ou Direção):
+- **🔎 Diagnóstico:** canais e cargos de `config.py` existem?, permissões do bot, cargo do bot acima dos cargos que ele dá, intents, banco/`DATA_DIR`, cérebro, `BRIDGE_SECRET`, painéis ainda no lugar. Só nomes e contagens; nenhuma chave.
+- **📖 Leia-antes** (diretrizes + aceite), **🎫 Painel de Registro**, **📼 Painel de avisos** (botões dos cargos Aviso: Registros / Aviso: Passagens) e **🚀 Publicar tudo**.
+- **Idempotente:** o ID de cada mensagem fica na tabela `estado` (`setup:*`); publicar de novo **edita** a anterior. Se uma foi apagada, posta um conjunto novo e avisa; o bot nunca apaga o que sobrou.
+- O painel de avisos vai para `CHANNEL_AUTOCARGO_ID` (config) ou, se for 0, para o canal onde o `/setup` foi usado.
+- Os comandos `!enviar_diretrizes`, `!enviar_aceite` e `!enviar_painel_tickets` continuam funcionando.
+
+Testes: `python -m pytest -q tests` (usa fakes, sem Discord).
+
 ## Estrutura do servidor
 O servidor em si (categorias, canais, mensagens iniciais, organização) está descrito em `../discord/` e foi aplicado com as ferramentas do repositório ANÚBIS.
 

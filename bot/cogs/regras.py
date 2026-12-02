@@ -38,17 +38,24 @@ class Regras(commands.Cog):
         Comando manual, só pra Direção: posta os 4 embeds de diretrizes (com divisores)
         no canal atual. Use uma vez em 📖・leia-antes, antes do !enviar_aceite.
         """
+        for embed in self.mensagens_diretrizes():
+            await ctx.send(embed=embed)
+        await ctx.message.delete()
+
+    def mensagens_diretrizes(self) -> list[discord.Embed]:
+        """Os 4 embeds com um divisor entre cada um (7 mensagens), na ordem em que são postados. Usado também pelo /setup."""
         embeds = (
             self._embed_introducao(),
             self._embed_discord(),
             self._embed_servidor(),
             self._embed_conclusao(),
         )
+        saida: list[discord.Embed] = []
         for i, embed in enumerate(embeds):
-            await ctx.send(embed=embed)
+            saida.append(embed)
             if i < len(DIVISORES):
-                await ctx.send(embed=self._embed_divisor(DIVISORES[i]))
-        await ctx.message.delete()
+                saida.append(self._embed_divisor(DIVISORES[i]))
+        return saida
 
     @staticmethod
     def _embed_divisor(emoji_tag: str) -> discord.Embed:

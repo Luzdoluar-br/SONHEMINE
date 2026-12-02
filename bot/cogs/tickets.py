@@ -45,6 +45,21 @@ def _slugify(nome: str) -> str:
     return limpo[:20] or "explorador"
 
 
+def embed_painel_tickets() -> discord.Embed:
+    """Embed do painel de abertura de registro (usado pelo !enviar_painel_tickets e pelo /setup)."""
+    embed = discord.Embed(
+        title="Abrir registro",
+        description=(
+            "Selecione abaixo o motivo do seu registro.\n"
+            "Um canal privado será aberto entre você e a Expedição responsável.\n\n"
+            "Só é possível manter **1 registro aberto por vez**."
+        ),
+        color=config.COR_BOAS_VINDAS_1,
+    )
+    embed.set_footer(text="SONHE • Sistema de Registro")
+    return embed
+
+
 class AbrirTicketSelect(discord.ui.Select):
     def __init__(self):
         options = [
@@ -103,17 +118,7 @@ class Tickets(commands.Cog):
         Comando manual, só pra Direção: posta o painel de abertura de registro no canal atual.
         Use uma vez, dentro de 🎫・abrir-registro.
         """
-        embed = discord.Embed(
-            title="Abrir registro",
-            description=(
-                "Selecione abaixo o motivo do seu registro.\n"
-                "Um canal privado será aberto entre você e a Expedição responsável.\n\n"
-                "Só é possível manter **1 registro aberto por vez**."
-            ),
-            color=config.COR_BOAS_VINDAS_1,
-        )
-        embed.set_footer(text="SONHE • Sistema de Registro")
-        await ctx.send(embed=embed, view=PainelTickets())
+        await ctx.send(embed=embed_painel_tickets(), view=PainelTickets())
         await ctx.message.delete()
 
     def _ticket_existente(self, guild: discord.Guild, autor_id: int):

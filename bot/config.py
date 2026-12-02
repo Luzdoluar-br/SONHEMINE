@@ -146,6 +146,10 @@ ROLE_SILENCIADO_ID = 1534589657273077800          # 🔇 Silenciado
 ROLE_AVISO_REGISTROS_ID = 1536365918916186242     # 📼 Aviso: Registros
 ROLE_AVISO_PASSAGENS_ID = 1536365978365988894     # 🚪 Aviso: Passagens
 
+# Canal do painel de avisos (botões 📼 Aviso: Registros / 🚪 Aviso: Passagens) postado pelo /setup.
+# 0 = o canal onde o /setup for usado. Botão funciona até em canal só de leitura.
+CHANNEL_AUTOCARGO_ID = 0
+
 # ── Cargos · Separadores de perfil ──────────────────────
 # Cargos sem permissão, só pra organizar a lista de cargos visualmente.
 # Todo membro (novo ou já existente) deve ter os três.

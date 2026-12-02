@@ -94,7 +94,7 @@ SONHEMINE/
         ["Bots", "Madotsuki, Loritta, carl-bot, DISBOARD.org, Sistemas", "A Madotsuki tem Administrador no SONHE."],
         ["Equipe", "ANÚBIS (dono), Direção, Guarda, Recepção", "ANÚBIS aqui é o cargo do dono do SONHE (não confundir com o servidor Anúbis)."],
         ["Progressão (Expedição)", "Recém-chegado, Explorador, Investigador, Guardião de Passagens, Veterano da Expedição, Lenda do Sonhe", "Sobe com o XP (capítulo 7)."],
-        ["Outros", "Patrono, Colaborador, Silenciado, Aviso: Registros, Aviso: Passagens, Ciente, BETA TESTER", "Os dois «Aviso» ainda **não têm onde ser escolhidos** (falta um painel)."],
+        ["Outros", "Patrono, Colaborador, Silenciado, Aviso: Registros, Aviso: Passagens, Ciente, BETA TESTER", "Os dois «Aviso» são escolhidos no **painel de avisos** (botões que ligam e desligam o cargo), publicado pelo `/setup`."],
     ], [3.4, 7.4, 5.6])
     g.p("Todos os canais novos respeitam o cargo **Silenciado** (não escreve nem reage). Nos canais só de leitura a equipe e a Madotsuki escrevem.")
 
@@ -224,7 +224,17 @@ SONHEMINE/
                 c = "!" + c[1:]  # comandos de prefixo, não de barra
             linhas.append([f"`{c}`", limpar(d) or "(ver o módulo)", nome])
     g.tabela(["Comando", "O que faz", "Módulo"], linhas, [4.4, 9.0, 3.0])
-    g.p("Além dos comandos de barra, há botões persistentes (aceite, abrir/fechar tíquete) e as rotas HTTP da ponte. Os comandos `!enviar_diretrizes`, `!enviar_painel_tickets` e `!enviar_aceite` são **comandos de prefixo** (com `!`, digitados como mensagem) de **uso único da equipe**, para postar as mensagens fixas.")
+    g.p("Além dos comandos de barra, há botões persistentes (aceite, abrir/fechar tíquete, avisos) e as rotas HTTP da ponte. Os comandos `!enviar_diretrizes`, `!enviar_painel_tickets` e `!enviar_aceite` são **comandos de prefixo** (com `!`, digitados como mensagem) de **uso único da equipe**, para postar as mensagens fixas. O jeito mais simples é o **`/setup`**.")
+    g.sec("/setup (só Direção)")
+    g.p("Abre um menu **visível só para quem o usou**, com botões. Pode usar quem é administrador do Discord ou tem o cargo ANÚBIS ou Direção.")
+    g.tabela(["Botão", "O que faz"], [
+        ["Diagnóstico", "Confere se os IDs de canais e cargos existem no servidor, as permissões do bot, se o cargo do bot está acima dos cargos que ele dá, os intents, o banco (e o `DATA_DIR`), o cérebro e o `BRIDGE_SECRET`, e se os painéis ainda existem. Mostra só nomes e contagens, nunca chaves."],
+        ["Leia-antes", "Posta as 7 mensagens de diretrizes e o botão de aceite em `leia-antes`."],
+        ["Painel de Registro", "Posta o seletor de tíquetes em `abrir-registro`."],
+        ["Painel de avisos", "Posta, no canal onde o `/setup` foi usado, os botões de 📼 Aviso: Registros e 🚪 Aviso: Passagens."],
+        ["Publicar tudo", "Os três painéis de uma vez."],
+    ], [4.0, 12.4])
+    g.p("**Publicar de novo não duplica:** o bot guarda o ID de cada mensagem e **edita** a anterior. Se alguém apagou uma, ele posta um conjunto novo e avisa; o que sobrou nunca é apagado pelo bot.")
 
     # ------------------------------------------------------------------ 14
     g.cap("Organizar e manter o servidor")
@@ -259,7 +269,7 @@ python ../ANUBIS/tools/aplicar_servidor.py
         "Post fixo no fórum diário-de-sonhos e mensagem nas enquetes. Conferido depois: **sem mensagens duplicadas**.",
     ])
     g.sec("Pontos que ficaram como estão")
-    g.bullets(["`geral` está escondido para todos (e é o canal de mensagens do sistema do Discord).", "Os cargos «Aviso: Registros» e «Aviso: Passagens» não têm painel de escolha.", "Os canais da EXPEDIÇÃO só fazem sentido com o mundo aberto."])
+    g.bullets(["`geral` está escondido para todos (e é o canal de mensagens do sistema do Discord).", "Os cargos «Aviso: Registros» e «Aviso: Passagens» só são escolhidos depois de publicar o painel de avisos (`/setup`).", "Os canais da EXPEDIÇÃO só fazem sentido com o mundo aberto."])
 
     # ------------------------------------------------------------------ 15
     g.cap("Colocar no ar")
@@ -310,7 +320,8 @@ python ../ANUBIS/tools/aplicar_servidor.py
         ["Subúrbio (gerador)", "**Parcial**", "23 de 300 estruturas; nada testado no jogo."],
         ["Envio ao GitHub", "**Bloqueado**", "A conta salva neste computador não tem escrita no SONHEMINE (erro 403). Os commits estão prontos e locais."],
         ["SITESONHE (site)", "**Não construído**", "Nem a pasta existe ainda."],
-        ["Painel para os cargos «Aviso»", "**Pendente**", "Precisaria de um painel de autocargo."],
+        ["Painel para os cargos «Aviso»", "**Feito, falta publicar**", "O `/setup` posta o painel de avisos; ainda não foi usado no servidor."],
+        ["`/setup` (diagnóstico e painéis)", "**Feito, falta usar**", "Testado com simulações; ainda não rodou no Discord de verdade."],
     ], [5.0, 3.8, 7.6])
 
     # ------------------------------------------------------------------ 18
