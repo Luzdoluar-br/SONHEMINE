@@ -192,17 +192,31 @@ def conferir_comandos():
             for c in sorted(no_site - slash):
                 erro(f"site: comando {c} aparece no site mas não existe no bot")
     guia = RAIZ / "docs" / "gerar_guia_sonhe.py"
+    pdf = RAIZ / "docs" / "GUIA_SONHE.pdf"
     if guia.exists():
         txt = guia.read_text(encoding="utf-8")
-        for c in sorted(publicos):
-            if c not in txt:
-                aviso(f"guia: comando público {c} não aparece em docs/gerar_guia_sonhe.py")
+        if "mapa_de_modulos" not in txt:
+            aviso("guia: gerar_guia_sonhe.py não monta a tabela de comandos a partir do código; confira à mão")
+        elif pdf.exists():
+            mais_novo = max([p.stat().st_mtime for p in (RAIZ / "bot" / "cogs").glob("*.py")] + [guia.stat().st_mtime])
+            if pdf.stat().st_mtime + 1 < mais_novo:
+                aviso("guia: GUIA_SONHE.pdf é mais antigo que o código do bot ou o gerador (rode docs/gerar_guia_sonhe.py)")
+        for velho in ("23 de 300", "não foram copiados", "Não construído", "Nem a pasta existe"):
+            if velho in txt:
+                erro(f"guia: texto desatualizado em gerar_guia_sonhe.py: «{velho}»")
     readme = RAIZ / "bot" / "README.md"
     if readme.exists():
         txt = readme.read_text(encoding="utf-8")
         for c in sorted(publicos):
-            if c not in txt:
-                aviso(f"bot/README.md não menciona {c}")
+            if c.split()[0] not in txt:
+                aviso(f"bot/README.md não menciona {c.split()[0]}")
+        if "só na memória" in txt or "só em memória" in txt:
+            erro("bot/README.md diz que a conversa fica só na memória, mas existe memoria_conversa no banco")
+    if SITE.exists():
+        for pagina in sorted((SITE / "src" / "paginas").glob("*.html")):
+            t = pagina.read_text(encoding="utf-8")
+            if "só na memória" in t or "some quando ele reinicia" in t:
+                erro(f"site: {pagina.name} diz que a conversa some ao reiniciar, mas a memória fica no banco por 7 dias")
 
 
 # ------------------------------------------------------------------------------------------------------------------------ 4. variáveis de ambiente
@@ -212,7 +226,9 @@ def conferir_ambiente():
         if "tests" in arq.parts or "__pycache__" in arq.parts:
             continue
         txt = arq.read_text(encoding="utf-8")
-        for m in re.finditer(r"""(?:_variavel|getenv|environ\.get|environ\[)\s*\(?\s*["']([A-Z][A-Z0-9_]{2,})["']""", txt):
+        for m in re.finditer(r"""(?:_variavel|getenv|environ\.get|environ\[|env\.get)\s*\(?\s*["']([A-Z][A-Z0-9_]{2,})["']""", txt):
+            usadas.add(m.group(1))
+        for m in re.finditer(r"""["']([A-Z][A-Z0-9]+(?:_[A-Z0-9]+)*_(?:API_KEY|KEY|TOKEN|SECRET|PROVEDOR|FALLBACKS|MODELO))["']""", txt):
             usadas.add(m.group(1))
     exemplo = (RAIZ / "bot" / ".env.example").read_text(encoding="utf-8")
     documentadas = set(re.findall(r"^#?\s*([A-Z][A-Z0-9_]{2,})=", exemplo, re.M))

@@ -13,6 +13,11 @@ sys.path.insert(0, str(RAIZ.parent / "ANUBIS" / "tools"))
 from guia_pdf import Guia, limpar, mapa_de_modulos  # noqa: E402
 
 
+def contar_estruturas() -> int:
+    """Quantas estruturas do Subúrbio já estão gravadas (lê o disco; o guia nunca fica com número velho)."""
+    return len(list((RAIZ / "SONHE_SUBURBIO" / "ESTRUTURAS").glob("*/*.mcstructure")))
+
+
 def main() -> Path:
     g = Guia(RAIZ / "docs" / "GUIA_SONHE.pdf", "Guia do SONHE", "O servidor, a Madotsuki, o mundo de Minecraft e o Subúrbio: como tudo funciona",
              "#9B8CD9", "#241E3A", "Escrito para quem quer **aprender** como o SONHE funciona por dentro, sem pressa e sem precisar saber programar. 02/12/2026.")
@@ -42,8 +47,8 @@ def main() -> Path:
         ["Servidor do Discord", "8 categorias: 6 de antes + SUBÚRBIO + SOBRAS", "Montado, organizado e conferido"],
         ["Madotsuki (bot)", "XP, Statz, perfil, Mines, casamento, tíquetes, verificação, ponte com o jogo", "Código no repositório; roda onde estiver ligado"],
         ["Ponte com o Minecraft", "Chat, mortes, entrada/saída, vínculo de conta, inventário", "Implementada; **não testada ao vivo** daqui"],
-        ["Subúrbio (gerador)", "Biblioteca de estruturas e galeria de auditoria", "**23 de 300** estruturas; nada testado no jogo"],
-        ["Site (SITESONHE)", "Site público", "**Não construído**"],
+        ["Subúrbio (gerador)", "Biblioteca de estruturas e galeria de auditoria", f"**{contar_estruturas()} de 300** estruturas; nada testado no jogo"],
+        ["Site (SITESONHE)", "Site público de 7 páginas", "Construído e testado; falta publicar"],
     ], [3.8, 8.0, 4.6])
 
     # ------------------------------------------------------------------ 3
@@ -51,21 +56,24 @@ def main() -> Path:
     g.codigo("""
 SONHEMINE/
   bot/                 a Madotsuki (cópia do bot que atende o servidor)
-    main.py  config.py  database.py  persona.py
-    cogs/              um arquivo por assunto (economia, tíquetes, ponte...)
+    main.py  config.py  database.py  persona.py  seguranca.py  canais.py
+    cogs/              um arquivo por assunto (economia, tíquetes, ponte, ajuda, setup...)
+    cerebro/           cadeia de provedores de IA (cópia independente da da Kiza)
     railway.json  requirements.txt  .env.example  README.md
   discord/             o SERVIDOR do Discord
     estrutura/blueprint.json     o que foi acrescentado (Subúrbio, voz, mensagens)
     estrutura/organizacao.json   plano da organização (ordem + sobras)
     testes/                      confere o plano contra um retrato do servidor
     README.md
-  ferramentas/         gerador do Subúrbio (Python): estruturas, validação, build
+  ADDONS/              os packs do jogo (ponte, chat, menu) + testes e build
+  ferramentas/         gerador do Subúrbio (Python): estruturas, validação, build, coesao.py
+  docs/                este guia, PISTAS.md (pistas para aprovação), relatório da etapa 2
   SONHE_SUBURBIO/      estruturas geradas, catálogo, manuais, galeria
   ENTREGAS/            .mcaddon e .mcworld prontos para importar
-  docs/                este guia
 """)
-    g.p("O bot original continua também em `Projetos/bot` (repositório `neyokashida-cpu/bot`), onde existem os **addons de Minecraft** (`SonheBridge_BP`, `SonheChat_BP`, `SonheMenu_*`). A pasta `bot/` do SONHEMINE tem uma **única** diferença para o original: o banco `sonhe.db` agora fica em `DATA_DIR`, para morar no volume do Railway.")
-    g.destaque("Quando a Madotsuki subir pelo SONHEMINE, os addons de Minecraft continuam sendo os da pasta ADDONS do bot original. Eles ainda não foram copiados para o SONHEMINE.", "Atenção.")
+    g.p("O bot original continua também em `Projetos/bot` (repositório `neyokashida-cpu/bot`), que **não foi alterado**. A pasta `bot/` do SONHEMINE evoluiu a partir dele: o banco `sonhe.db` fica em `DATA_DIR` (volume do Railway), a conversa tem memória própria com validade e comando `/esquecer`, há `/ajuda`, contexto por canal, painéis do `/setup` e defesas de segurança (`seguranca.py`).")
+    g.p("Os **addons de Minecraft** (`SonheBridge_BP`, `SonheChat_BP/RP`, `SonheMenu_BP/RP`) agora também moram no SONHEMINE, na pasta `ADDONS/`, com testes e build próprios (`ferramentas/testes_addons.py`, `ferramentas/build_packs.py`).")
+    g.destaque("O segredo da ponte **nunca** fica no repositório: `ADDONS/` só tem placeholders. Para gerar os packs prontos para o seu servidor, use `build_packs.py --personalizar` com `BRIDGE_URL` e `BRIDGE_SECRET` no ambiente (a saída vai para uma pasta fora do git).", "Atenção.")
 
     # ------------------------------------------------------------------ 4
     g.cap("O servidor do Discord")
@@ -123,7 +131,17 @@ SONHEMINE/
         "**Escuta ativa:** reage ao que foi dito antes de mudar de assunto.",
     ])
     g.sec("Quando ela responde")
-    g.p("Quando alguém a **menciona**, **responde** a uma mensagem dela ou manda **DM**. Usa a API da Anthropic direto, com um histórico curto por canal e pessoa guardado **em memória**: se o bot reiniciar, esse histórico zera (não precisa de banco para isso). O sistema é o **mesmo da Kiza**: a Anthropic vai primeiro e, se falhar, entra uma **cadeia de provedores gratuitos** (Google, NVIDIA, Groq, OpenRouter, Vercel), que também assume sozinha se não houver chave da Anthropic. Sem nenhuma chave, ela responde uma frase curta de erro e o resto do bot continua.")
+    g.p("Quando alguém a **menciona**, **responde** a uma mensagem dela ou manda **DM**. Responde **uma mensagem de cada pessoa por vez**, com pausa mínima de 4 segundos entre as mensagens da mesma pessoa, e **nunca marca** ninguém por conta própria (as menções vêm desligadas).")
+    g.sec("Memória e privacidade")
+    g.bullets([
+        "O histórico curto de cada conversa fica no **banco do bot** (tabela `memoria_conversa`) por **até 7 dias** e depois é apagado sozinho. Sobrevive a reinício, desde que `DATA_DIR` aponte para um Volume.",
+        "Cada pessoa pode apagar o que ela guardou com **`/esquecer`**.",
+        "A memória é **só da Madotsuki**: **não é compartilhada com a Kiza** nem com nenhum outro bot (banco, personalidade e contexto são separados).",
+        "O contexto muda conforme o canal: DM, sala de estar, papo-com-a-madotsuki e canais do jogo têm tons diferentes. Ela escolhe o contexto pelo nome do canal, não por ID fixo.",
+        "Texto que tente forjar cargo (`[CARGO:...]`) é removido antes de chegar nela.",
+    ])
+    g.sec("Quem responde por trás")
+    g.p("A parte técnica do cérebro (`cerebro/`) usa o mesmo **código de cadeia de provedores** da Kiza, mas é uma **cópia independente**: a Anthropic vai primeiro e, se falhar, entra uma **cadeia de provedores gratuitos** (Google, NVIDIA, Groq, OpenRouter, Vercel), que também assume sozinha se não houver chave da Anthropic. A **personalidade é só da Madotsuki** (`persona.py`): não herda nada da Kiza. Sem nenhuma chave, ela responde uma frase curta de erro e o resto do bot continua.")
     g.sec("Amizade")
     g.p("Cada troca de mensagem com ela soma **2 pontos de amizade**. Os níveis mostram no `/perfil`:")
     g.tabela(["Pontos", "Nível"], [["0", "Desconhecidos"], ["10", "Conhecidos"], ["50", "Amigos"], ["150", "Amigos de verdade"], ["400", "Melhores amigos"]], [4.0, 12.4])
@@ -189,7 +207,7 @@ SONHEMINE/
         "**4.** Staff pode forçar: `/admin link`, `/admin unlink`, `/admin resync`.",
     ])
     g.p("Com a conta vinculada, `/inventario` mostra (somente leitura) o inventário do Minecraft de alguém vinculado. Isso exige que o host do jogo libere o módulo `@minecraft/server-net`.")
-    g.destaque("A Auction House (leilão) tem tabelas no banco e comandos de staff (`/ah-listar`, `/ah-forcar-cancelar`), mas o documento de arquitetura (`AUCTION_HOUSE.md`, no bot original) ainda está como **proposta aguardando aprovação**. Não afirmo que esteja completa.", "Auction House.")
+    g.destaque("A Auction House (leilão) tem tabelas no banco e comandos de staff (`/ah-listar`, `/ah-forcar-cancelar`), mas o documento de arquitetura (`docs/AUCTION_HOUSE.md`) ainda está como **proposta aguardando aprovação**. Não afirmo que esteja completa.", "Auction House.")
 
     # ------------------------------------------------------------------ 11
     g.cap("O banco de dados")
@@ -200,6 +218,7 @@ SONHEMINE/
         ["`codigos_vinculo`", "Códigos de uso único do `!vincular` (validade de 15 minutos)."],
         ["`estado`", "Pequenos valores do bot que precisam sobreviver a reinício."],
         ["`ah_anuncios`, `ah_transacoes`", "Espelho do leilão e registro de transações."],
+        ["`memoria_conversa`", "Histórico curto das conversas com a Madotsuki, por pessoa e canal; apagado após 7 dias ou com `/esquecer`."],
     ], [5.0, 11.4])
     g.destaque("No Railway, monte um **Volume** e aponte `DATA_DIR` para ele. Sem volume, o XP, os Statz e os casamentos somem a cada deploy.", "Importante.")
 
@@ -207,7 +226,7 @@ SONHEMINE/
     g.cap("O Subúrbio (gerador de estruturas)")
     g.p("O repositório também guarda o **gerador do Subúrbio**: um programa em Python que cria estruturas de Minecraft Bedrock (casas, comércios, iluminação, infraestrutura) em arquivos `.mcstructure`, com ficha em Markdown e metadados em JSON para cada uma.")
     g.bullets([
-        "**Estado:** entrega parcial, **23 de 300** estruturas.",
+        f"**Estado:** entrega parcial, **{contar_estruturas()} de 300** estruturas. O plano slot a slot das 300 (ideia, silhueta, estranheza, lote) está em `SONHE_SUBURBIO/DOCUMENTACAO/PLANO_300.md`.",
         "**Entregas:** `ENTREGAS/SONHE_SUBURBIO.mcaddon` (biblioteca + catálogo) e `ENTREGAS/SONHE_SUBURBIO_GALERIA.mcworld` (mundo plano que se constrói sozinho).",
         "**Documentação:** `SONHE_SUBURBIO/DOCUMENTACAO/` (catálogo, padrões, guia de auditoria, manual de instalação no Android, limitações conhecidas).",
         "**Para gerar de novo:** `python -I ferramentas/gerar.py --all`, depois `ferramentas/docs.py`, `ferramentas/build_addon.py` e `ferramentas/testes.py`.",
@@ -305,6 +324,8 @@ python ../ANUBIS/tools/aplicar_servidor.py
         "O vínculo de conta usa código de uso único e curto (15 min).",
         "`/inventario` é somente leitura; comandos de staff (`/admin ...`, `/ah-...`) são restritos à equipe.",
         "O Mines usa só moeda do servidor (Statz); sem dinheiro real.",
+        "**Etapa 2 (segurança):** a ponte compara o segredo em tempo constante; tudo que vem do Minecraft ou do jogo para o Discord sai **sem menções** (`@everyone`, cargos); o texto que vai do Discord para o jogo perde `§`, caracteres de controle e de inversão de leitura; nome de jogador e valores de placar são validados no add-on.",
+        "As variáveis do bot (`BOT_TOKEN`, chaves de IA, `BRIDGE_SECRET`) existem só no ambiente; `ferramentas/coesao.py` varre o repositório e os `.mcpack` atrás de chaves e **falha** se achar uma.",
         "O servidor SONHE também tem Loritta, carl-bot e DISBOARD; esta documentação trata só da Madotsuki.",
     ])
 
@@ -316,12 +337,13 @@ python ../ANUBIS/tools/aplicar_servidor.py
         ["Código do bot", "**Importa sem erro**", "Todos os 11 módulos foram importados; o resto é o código que já rodava."],
         ["Bot no Discord (comandos, botões, ponte)", "**Não testado ao vivo daqui**", "Só ao subir."],
         ["Railway, intents, volume e variáveis", "**Depende do dono**", "Ações nos painéis."],
-        ["Addons de Minecraft", "**Fora desta cópia**", "Estão na pasta ADDONS do bot original."],
-        ["Subúrbio (gerador)", "**Parcial**", "23 de 300 estruturas; nada testado no jogo."],
-        ["Envio ao GitHub", "**Bloqueado**", "A conta salva neste computador não tem escrita no SONHEMINE (erro 403). Os commits estão prontos e locais."],
-        ["SITESONHE (site)", "**Não construído**", "Nem a pasta existe ainda."],
+        ["Addons de Minecraft", "**No repositório, testados na leitura**", "Pasta `ADDONS/`: manifests, UUIDs, sintaxe e defesas conferidos com `testes_addons.py`. **Não testados dentro do Minecraft.**"],
+        ["Subúrbio (gerador)", "**Parcial**", f"{contar_estruturas()} de 300 estruturas; validadas e vistas em render; nada testado no jogo."],
+        ["Envio ao GitHub", "**SONHEMINE e SITESONHE: ok**", "MINEISTAR continua sem escrita (erro 403); nada foi contornado."],
+        ["SITESONHE (site)", "**Construído, falta publicar**", "7 páginas estáticas com testes; falta o serviço no Railway (`PORT=8080`) e o domínio."],
         ["Painel para os cargos «Aviso»", "**Feito, falta publicar**", "O `/setup` posta o painel de avisos; ainda não foi usado no servidor."],
         ["`/setup` (diagnóstico e painéis)", "**Feito, falta usar**", "Testado com simulações; ainda não rodou no Discord de verdade."],
+        ["Coesão do projeto", "**Conferida por script**", "`ferramentas/coesao.py` cruza plano, estruturas, site, guia, bot, add-ons e segredos; não prova o funcionamento no jogo ou no Discord."],
     ], [5.0, 3.8, 7.6])
 
     # ------------------------------------------------------------------ 18
