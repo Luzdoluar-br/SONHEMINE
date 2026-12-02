@@ -1,0 +1,85 @@
+{
+  "id": "ARCH_001",
+  "estrutura_bedrock": "sonhe:arch_001",
+  "nome": "Muro de tijolo com pilares",
+  "categoria": "ELEMENTOS ARQUITETÔNICOS",
+  "pasta": "07_ELEMENTOS_ARQUITETONICOS",
+  "subcategoria": "Muro",
+  "uso": "MODULAR",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 20,
+    "y": 12,
+    "z": 8
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 3,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "ARCH_001",
+      "Muro de tijolo",
+      "com pilares",
+      "Painel azulejo"
+    ]
+  },
+  "entrada": null,
+  "blocos": 329,
+  "estados_de_bloco": 26,
+  "materiais_principais": [
+    {
+      "bloco": "stone_brick_slab",
+      "qtd": 92
+    },
+    {
+      "bloco": "birch_leaves",
+      "qtd": 71
+    },
+    {
+      "bloco": "stone_bricks",
+      "qtd": 46
+    },
+    {
+      "bloco": "brick_block",
+      "qtd": 37
+    },
+    {
+      "bloco": "azalea_leaves_flowered",
+      "qtd": 13
+    },
+    {
+      "bloco": "short_grass",
+      "qtd": 11
+    },
+    {
+      "bloco": "granite",
+      "qtd": 8
+    },
+    {
+      "bloco": "azalea_leaves",
+      "qtd": 8
+    }
+  ],
+  "estranheza": 0,
+  "hash": "104f5e204900aaba",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

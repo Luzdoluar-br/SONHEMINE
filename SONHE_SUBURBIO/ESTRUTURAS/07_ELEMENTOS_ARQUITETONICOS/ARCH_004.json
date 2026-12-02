@@ -1,0 +1,85 @@
+{
+  "id": "ARCH_004",
+  "estrutura_bedrock": "sonhe:arch_004",
+  "nome": "Muro de cobogó",
+  "categoria": "ELEMENTOS ARQUITETÔNICOS",
+  "pasta": "07_ELEMENTOS_ARQUITETONICOS",
+  "subcategoria": "Muro",
+  "uso": "MODULAR",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 20,
+    "y": 7,
+    "z": 8
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 3,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "ARCH_004",
+      "Muro cobogo",
+      "terracota",
+      "3 paineis"
+    ]
+  },
+  "entrada": null,
+  "blocos": 206,
+  "estados_de_bloco": 16,
+  "materiais_principais": [
+    {
+      "bloco": "calcite",
+      "qtd": 92
+    },
+    {
+      "bloco": "azalea_leaves",
+      "qtd": 44
+    },
+    {
+      "bloco": "stone_brick_slab",
+      "qtd": 20
+    },
+    {
+      "bloco": "fern",
+      "qtd": 13
+    },
+    {
+      "bloco": "brown_terracotta",
+      "qtd": 12
+    },
+    {
+      "bloco": "white_terracotta",
+      "qtd": 8
+    },
+    {
+      "bloco": "orange_terracotta",
+      "qtd": 6
+    },
+    {
+      "bloco": "pink_terracotta",
+      "qtd": 6
+    }
+  ],
+  "estranheza": 0,
+  "hash": "db784356f82baa18",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

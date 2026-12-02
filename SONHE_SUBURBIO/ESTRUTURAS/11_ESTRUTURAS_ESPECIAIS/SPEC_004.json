@@ -1,0 +1,89 @@
+{
+  "id": "SPEC_004",
+  "estrutura_bedrock": "sonhe:spec_004",
+  "nome": "Bangalô rosa e o carro sob o lençol",
+  "categoria": "ESTRUTURAS ESPECIAIS",
+  "pasta": "11_ESTRUTURAS_ESPECIAIS",
+  "subcategoria": "Casa abandonada",
+  "uso": "COMPLETA",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 34,
+    "y": 10,
+    "z": 28
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 6,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "SPEC_004",
+      "Bangalo Rosa",
+      "O carro ficou",
+      "na garagem"
+    ]
+  },
+  "entrada": {
+    "x": 13,
+    "y": 2,
+    "z": 9
+  },
+  "blocos": 1459,
+  "estados_de_bloco": 63,
+  "materiais_principais": [
+    {
+      "bloco": "white_terracotta",
+      "qtd": 206
+    },
+    {
+      "bloco": "short_grass",
+      "qtd": 201
+    },
+    {
+      "bloco": "cherry_leaves",
+      "qtd": 133
+    },
+    {
+      "bloco": "oak_planks",
+      "qtd": 128
+    },
+    {
+      "bloco": "birch_planks",
+      "qtd": 108
+    },
+    {
+      "bloco": "smooth_stone_slab",
+      "qtd": 104
+    },
+    {
+      "bloco": "fern",
+      "qtd": 66
+    },
+    {
+      "bloco": "light_gray_concrete",
+      "qtd": 50
+    }
+  ],
+  "estranheza": 2,
+  "hash": "94482bc2f745fbc9",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

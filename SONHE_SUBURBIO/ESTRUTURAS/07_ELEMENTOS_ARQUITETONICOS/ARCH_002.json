@@ -1,0 +1,85 @@
+{
+  "id": "ARCH_002",
+  "estrutura_bedrock": "sonhe:arch_002",
+  "nome": "Muro de reboco com cobertura de telha",
+  "categoria": "ELEMENTOS ARQUITETÔNICOS",
+  "pasta": "07_ELEMENTOS_ARQUITETONICOS",
+  "subcategoria": "Muro",
+  "uso": "MODULAR",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 22,
+    "y": 7,
+    "z": 8
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 4,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "ARCH_002",
+      "Muro de reboco",
+      "com telhinha",
+      "Portinha azul"
+    ]
+  },
+  "entrada": null,
+  "blocos": 241,
+  "estados_de_bloco": 24,
+  "materiais_principais": [
+    {
+      "bloco": "smooth_sandstone",
+      "qtd": 48
+    },
+    {
+      "bloco": "orange_terracotta",
+      "qtd": 42
+    },
+    {
+      "bloco": "brick_stairs",
+      "qtd": 42
+    },
+    {
+      "bloco": "calcite",
+      "qtd": 31
+    },
+    {
+      "bloco": "azalea_leaves_flowered",
+      "qtd": 26
+    },
+    {
+      "bloco": "cut_sandstone",
+      "qtd": 10
+    },
+    {
+      "bloco": "vine",
+      "qtd": 10
+    },
+    {
+      "bloco": "light_blue_terracotta",
+      "qtd": 9
+    }
+  ],
+  "estranheza": 0,
+  "hash": "728559d8e882b4b7",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

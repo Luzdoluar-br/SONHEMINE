@@ -1,0 +1,89 @@
+{
+  "id": "HOUSE_025",
+  "estrutura_bedrock": "sonhe:house_025",
+  "nome": "Casa-pátio de concreto e madeira clara",
+  "categoria": "RESIDÊNCIAS",
+  "pasta": "01_RESIDENCIAS",
+  "subcategoria": "Residência moderna",
+  "uso": "COMPLETA",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 36,
+    "y": 12,
+    "z": 34
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 2,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "HOUSE_025",
+      "Casa-patio",
+      "Concreto e",
+      "madeira clara"
+    ]
+  },
+  "entrada": {
+    "x": 17,
+    "y": 2,
+    "z": 8
+  },
+  "blocos": 2650,
+  "estados_de_bloco": 93,
+  "materiais_principais": [
+    {
+      "bloco": "light_gray_concrete",
+      "qtd": 533
+    },
+    {
+      "bloco": "oak_planks",
+      "qtd": 275
+    },
+    {
+      "bloco": "smooth_stone",
+      "qtd": 258
+    },
+    {
+      "bloco": "birch_planks",
+      "qtd": 191
+    },
+    {
+      "bloco": "cherry_leaves",
+      "qtd": 173
+    },
+    {
+      "bloco": "oak_leaves",
+      "qtd": 114
+    },
+    {
+      "bloco": "glass",
+      "qtd": 105
+    },
+    {
+      "bloco": "stone",
+      "qtd": 102
+    }
+  ],
+  "estranheza": 1,
+  "hash": "7cdcffe4cd2f501c",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

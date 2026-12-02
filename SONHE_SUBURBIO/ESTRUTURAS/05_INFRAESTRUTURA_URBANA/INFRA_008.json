@@ -1,0 +1,81 @@
+{
+  "id": "INFRA_008",
+  "estrutura_bedrock": "sonhe:infra_008",
+  "nome": "Esquina em L com rampa",
+  "categoria": "INFRAESTRUTURA URBANA",
+  "pasta": "05_INFRAESTRUTURA_URBANA",
+  "subcategoria": "Esquina",
+  "uso": "MODULAR",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 16,
+    "y": 2,
+    "z": 16
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 2,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "INFRA_008",
+      "Esquina L",
+      "Oeste-Sul",
+      "Rampa"
+    ]
+  },
+  "entrada": null,
+  "blocos": 102,
+  "estados_de_bloco": 14,
+  "materiais_principais": [
+    {
+      "bloco": "polished_andesite_slab",
+      "qtd": 30
+    },
+    {
+      "bloco": "smooth_quartz_slab",
+      "qtd": 29
+    },
+    {
+      "bloco": "smooth_stone_slab",
+      "qtd": 29
+    },
+    {
+      "bloco": "andesite_slab",
+      "qtd": 8
+    },
+    {
+      "bloco": "short_grass",
+      "qtd": 4
+    },
+    {
+      "bloco": "dandelion",
+      "qtd": 1
+    },
+    {
+      "bloco": "standing_sign",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "e0477bb410a76de9",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

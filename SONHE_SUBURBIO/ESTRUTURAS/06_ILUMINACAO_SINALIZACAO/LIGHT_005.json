@@ -1,0 +1,85 @@
+{
+  "id": "LIGHT_005",
+  "estrutura_bedrock": "sonhe:light_005",
+  "nome": "Balizadores de jardim ao longo do caminho",
+  "categoria": "ILUMINAÇÃO E SINALIZAÇÃO",
+  "pasta": "06_ILUMINACAO_SINALIZACAO",
+  "subcategoria": "Luminária baixa",
+  "uso": "AMBIENTAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 9,
+    "y": 4,
+    "z": 9
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 0,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "LIGHT_005",
+      "Balizadores",
+      "Luz de jardim",
+      "5 pontos baixos"
+    ]
+  },
+  "entrada": null,
+  "blocos": 20,
+  "estados_de_bloco": 17,
+  "materiais_principais": [
+    {
+      "bloco": "stone_brick_wall",
+      "qtd": 4
+    },
+    {
+      "bloco": "pink_tulip",
+      "qtd": 2
+    },
+    {
+      "bloco": "lantern",
+      "qtd": 2
+    },
+    {
+      "bloco": "stripped_birch_log",
+      "qtd": 2
+    },
+    {
+      "bloco": "candle",
+      "qtd": 2
+    },
+    {
+      "bloco": "stone_bricks",
+      "qtd": 2
+    },
+    {
+      "bloco": "sea_lantern",
+      "qtd": 2
+    },
+    {
+      "bloco": "cornflower",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "46627778fb76808f",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

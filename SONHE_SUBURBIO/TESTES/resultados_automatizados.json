@@ -1,0 +1,816 @@
+{
+ "total": 135,
+ "falhas": 0,
+ "itens": [
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "contagem RESIDÊNCIAS = 45",
+   true,
+   "geradas 4 de 45"
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "contagem COMÉRCIOS = 25",
+   true,
+   "geradas 1 de 25"
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "contagem INSTITUIÇÕES = 15",
+   true,
+   "geradas 0 de 15"
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "contagem ESPAÇOS PÚBLICOS = 20",
+   true,
+   "geradas 0 de 20"
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "contagem INFRAESTRUTURA URBANA = 35",
+   true,
+   "geradas 4 de 35"
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "contagem ILUMINAÇÃO E SINALIZAÇÃO = 20",
+   true,
+   "geradas 6 de 20"
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "contagem ELEMENTOS ARQUITETÔNICOS = 35",
+   true,
+   "geradas 4 de 35"
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "contagem MOBILIÁRIO URBANO = 25",
+   true,
+   "geradas 0 de 25"
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "contagem VEGETAÇÃO = 35",
+   true,
+   "geradas 0 de 35"
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "contagem ELEMENTOS COMPLEMENTARES = 15",
+   true,
+   "geradas 0 de 15"
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "contagem ESTRUTURAS ESPECIAIS = 30",
+   true,
+   "geradas 4 de 30"
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "total = 300",
+   true,
+   "geradas 23"
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "ARCH_001: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "ARCH_002: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "ARCH_003: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "ARCH_004: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "HOUSE_001: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "HOUSE_002: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "HOUSE_024: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "HOUSE_025: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "INFRA_001: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "INFRA_006: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "INFRA_007: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "INFRA_008: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "LIGHT_001: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "LIGHT_002: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "LIGHT_003: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "LIGHT_004: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "LIGHT_005: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "LIGHT_006: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "SHOP_001: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "SPEC_001: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "SPEC_002: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "SPEC_003: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "SPEC_004: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "sem estruturas idênticas (hash do arquivo)",
+   true,
+   "[]"
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "sem quase-duplicatas (mesma silhueta e mesmos materiais)",
+   true,
+   ""
+  ],
+  [
+   "B. Documentação individual",
+   "ARCH_001: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "ARCH_002: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "ARCH_003: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "ARCH_004: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "HOUSE_001: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "HOUSE_002: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "HOUSE_024: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "HOUSE_025: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "INFRA_001: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "INFRA_006: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "INFRA_007: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "INFRA_008: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "LIGHT_001: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "LIGHT_002: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "LIGHT_003: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "LIGHT_004: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "LIGHT_005: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "LIGHT_006: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "SHOP_001: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "SPEC_001: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "SPEC_002: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "SPEC_003: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "SPEC_004: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "SONHE_SUBURBIO.mcaddon existe",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "SONHE_SUBURBIO_GALERIA.mcworld existe",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcaddon: zip íntegro (CRC de todos os arquivos)",
+   true,
+   "None"
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcaddon: sem caminhos absolutos nem '..'",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcaddon contém Biblioteca e Catálogo",
+   true,
+   "['SONHE_SUBURBIO_BP', 'SONHE_SUBURBIO_CATALOGO_BP']"
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcaddon: 23 estruturas (.mcstructure) = 23 geradas",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcaddon: uma função por estrutura",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcaddon: todas as estruturas idênticas às da biblioteca (sha256)",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcaddon: cada função carrega a estrutura certa",
+   true,
+   "[]"
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcaddon: scripts presentes",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcaddon: ícones dos pacotes",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcworld: zip íntegro (CRC de todos os arquivos)",
+   true,
+   "None"
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcworld: sem caminhos absolutos nem '..'",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcworld contém level.dat",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcworld contém levelname.txt",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcworld contém db/CURRENT",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcworld contém db/MANIFEST-000001",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcworld contém world_behavior_packs.json",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcworld contém world_icon.jpeg",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "mcworld embute os 3 pacotes",
+   true,
+   "['SONHE_GALERIA_BP', 'SONHE_SUBURBIO_BP', 'SONHE_SUBURBIO_CATALOGO_BP']"
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "world_behavior_packs.json: todos os pacotes listados existem com a versão certa",
+   true,
+   "[{'pack_id': '1b6f3c52-8a4e-4d7b-9c31-5e0a7d2f4b10', 'version': [1, 0, 0]}, {'pack_id': 'c3a8f2e4-7b91-4e06-a5d2-8f1b60c4d7e2', 'version': [1, 0, 0]}, {'pack_id': '7f2d5a90-1c8e-4b43-9e67-a4b0c3d85f19', 'version': [1, 0, 0]}]"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_GALERIA_BP: format_version 2",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_GALERIA_BP: UUID do header válido",
+   true,
+   "7f2d5a90-1c8e-4b43-9e67-a4b0c3d85f19"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_GALERIA_BP: version e min_engine_version são listas de 3 inteiros",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_GALERIA_BP: UUID do módulo script válido e diferente do header",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_SUBURBIO_BP: format_version 2",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_SUBURBIO_BP: UUID do header válido",
+   true,
+   "1b6f3c52-8a4e-4d7b-9c31-5e0a7d2f4b10"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_SUBURBIO_BP: version e min_engine_version são listas de 3 inteiros",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_SUBURBIO_BP: UUID do módulo data válido e diferente do header",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_SUBURBIO_CATALOGO_BP: format_version 2",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_SUBURBIO_CATALOGO_BP: UUID do header válido",
+   true,
+   "c3a8f2e4-7b91-4e06-a5d2-8f1b60c4d7e2"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_SUBURBIO_CATALOGO_BP: version e min_engine_version são listas de 3 inteiros",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_SUBURBIO_CATALOGO_BP: UUID do módulo script válido e diferente do header",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "nenhum UUID repetido entre pacotes/módulos",
+   true,
+   "{}"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_GALERIA_BP: dependência 1b6f3c52-8a4e-4d7b-9c31-5e0a7d2f4b10 existe",
+   true,
+   "pacote ausente"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_GALERIA_BP: versão da dependência bate",
+   true,
+   "[1, 0, 0] != [1, 0, 0]"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_GALERIA_BP: módulo @minecraft/server usa versão ESTÁVEL (sem -beta)",
+   true,
+   "2.0.0"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_GALERIA_BP: módulo @minecraft/server-ui usa versão ESTÁVEL (sem -beta)",
+   true,
+   "2.0.0"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_SUBURBIO_CATALOGO_BP: dependência 1b6f3c52-8a4e-4d7b-9c31-5e0a7d2f4b10 existe",
+   true,
+   "pacote ausente"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_SUBURBIO_CATALOGO_BP: versão da dependência bate",
+   true,
+   "[1, 0, 0] != [1, 0, 0]"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_SUBURBIO_CATALOGO_BP: módulo @minecraft/server usa versão ESTÁVEL (sem -beta)",
+   true,
+   "2.0.0"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "mundo/SONHE_SUBURBIO_CATALOGO_BP: módulo @minecraft/server-ui usa versão ESTÁVEL (sem -beta)",
+   true,
+   "2.0.0"
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "level.dat: cabeçalho (versão 10, tamanho do corpo confere)",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "level.dat: mundo plano (Generator=2) com camadas bedrock/terra/grama",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "level.dat: criativo, cheats ligados, sem ciclo de dia/mobs",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "level.dat: sem experimentos ligados",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "level.dat: nome do mundo",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "db/MANIFEST: checksum do registro de log (CRC32C) confere",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "db/CURRENT aponta para MANIFEST-000001",
+   true,
+   ""
+  ],
+  [
+   "D. Pacotes entregues (.mcaddon / .mcworld)",
+   "pacotes do mundo = pacotes do mcaddon (mesmos bytes: sem conflito de versão ao importar os dois)",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "SONHE_SUBURBIO_BP: format_version 2",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "SONHE_SUBURBIO_BP: UUID do header válido",
+   true,
+   "1b6f3c52-8a4e-4d7b-9c31-5e0a7d2f4b10"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "SONHE_SUBURBIO_BP: version e min_engine_version são listas de 3 inteiros",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "SONHE_SUBURBIO_BP: UUID do módulo data válido e diferente do header",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "SONHE_SUBURBIO_CATALOGO_BP: format_version 2",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "SONHE_SUBURBIO_CATALOGO_BP: UUID do header válido",
+   true,
+   "c3a8f2e4-7b91-4e06-a5d2-8f1b60c4d7e2"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "SONHE_SUBURBIO_CATALOGO_BP: version e min_engine_version são listas de 3 inteiros",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "SONHE_SUBURBIO_CATALOGO_BP: UUID do módulo script válido e diferente do header",
+   true,
+   ""
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "nenhum UUID repetido entre pacotes/módulos",
+   true,
+   "{}"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "SONHE_SUBURBIO_CATALOGO_BP: dependência 1b6f3c52-8a4e-4d7b-9c31-5e0a7d2f4b10 existe",
+   true,
+   "pacote ausente"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "SONHE_SUBURBIO_CATALOGO_BP: versão da dependência bate",
+   true,
+   "[1, 0, 0] != [1, 0, 0]"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "SONHE_SUBURBIO_CATALOGO_BP: módulo @minecraft/server usa versão ESTÁVEL (sem -beta)",
+   true,
+   "2.0.0"
+  ],
+  [
+   "C. Manifests, UUIDs e dependências",
+   "SONHE_SUBURBIO_CATALOGO_BP: módulo @minecraft/server-ui usa versão ESTÁVEL (sem -beta)",
+   true,
+   "2.0.0"
+  ],
+  [
+   "E. Layout da galeria",
+   "um lote por estrutura",
+   true,
+   ""
+  ],
+  [
+   "E. Layout da galeria",
+   "nenhum lote sobrepõe outro",
+   true,
+   "[]"
+  ],
+  [
+   "E. Layout da galeria",
+   "toda estrutura cabe dentro do seu lote de 48x48",
+   true,
+   "[]"
+  ],
+  [
+   "E. Layout da galeria",
+   "IDs únicos",
+   true,
+   ""
+  ],
+  [
+   "E. Layout da galeria",
+   "marcador na rua ao norte do lote (z = uz+3) e sinal da estrutura dentro do lote",
+   true,
+   ""
+  ],
+  [
+   "E. Layout da galeria",
+   "ordem dos lotes por categoria e número",
+   true,
+   ""
+  ],
+  [
+   "F. Scripts do add-on (Script API estável)",
+   "tsc: tipos conferem com @minecraft/server 2.0.0 e @minecraft/server-ui 2.0.0 (sem erros)",
+   true,
+   ""
+  ],
+  [
+   "F. Scripts do add-on (Script API estável)",
+   "SONHE_SUBURBIO_CATALOGO_BP: só importa módulos estáveis (@minecraft/server, @minecraft/server-ui)",
+   true,
+   ""
+  ],
+  [
+   "F. Scripts do add-on (Script API estável)",
+   "SONHE_SUBURBIO_CATALOGO_BP: sem 'beta' nem caminhos absolutos",
+   true,
+   ""
+  ],
+  [
+   "F. Scripts do add-on (Script API estável)",
+   "SONHE_GALERIA_BP: só importa módulos estáveis (@minecraft/server, @minecraft/server-ui)",
+   true,
+   ""
+  ],
+  [
+   "F. Scripts do add-on (Script API estável)",
+   "SONHE_GALERIA_BP: sem 'beta' nem caminhos absolutos",
+   true,
+   ""
+  ],
+  [
+   "F. Scripts do add-on (Script API estável)",
+   "node: testes de lógica dos scripts com a API simulada",
+   true,
+   "atÃ¡logo: busca por ID e por nome sem acento\nGaleria: 23 lotes\n  ok  galeria: dados coerentes (N_LOTES, unidades sem sobreposiÃ§Ã£o, estrutura dentro do lote)\n  ok  galeria: constrÃ³i todos os lotes na ordem, com Ã¡rea de carregamento pareada, structure load certo e textos de placa\n  ok  galeria: retoma de onde parou e nÃ£o reconstrÃ³i o que jÃ¡ estÃ¡ pronto\n  ok  galeria: se a Ã¡rea nunca carrega, desiste do lote, limpa a Ã¡rea e segue (sem travar)\n  ok  galeria: guia teleporta para o lote certo, de frente para o sul (lendo a placa), e vai ao prÃ³ximo/anterior\n\n12 testes passaram, 0 falharam\n"
+  ]
+ ]
+}

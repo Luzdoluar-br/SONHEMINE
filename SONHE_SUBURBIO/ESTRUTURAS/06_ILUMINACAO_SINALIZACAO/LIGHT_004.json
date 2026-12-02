@@ -1,0 +1,81 @@
+{
+  "id": "LIGHT_004",
+  "estrutura_bedrock": "sonhe:light_004",
+  "nome": "Poste de concreto moderno com sensor ao contrário",
+  "categoria": "ILUMINAÇÃO E SINALIZAÇÃO",
+  "pasta": "06_ILUMINACAO_SINALIZACAO",
+  "subcategoria": "Poste de rua",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 9,
+    "y": 11,
+    "z": 7
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "LIGHT_004",
+      "Poste moderno",
+      "Concreto cinza",
+      "acende de dia"
+    ]
+  },
+  "entrada": null,
+  "blocos": 25,
+  "estados_de_bloco": 8,
+  "materiais_principais": [
+    {
+      "bloco": "polished_andesite",
+      "qtd": 11
+    },
+    {
+      "bloco": "light_gray_concrete",
+      "qtd": 6
+    },
+    {
+      "bloco": "sea_lantern",
+      "qtd": 3
+    },
+    {
+      "bloco": "polished_andesite_slab",
+      "qtd": 2
+    },
+    {
+      "bloco": "stone_bricks",
+      "qtd": 1
+    },
+    {
+      "bloco": "daylight_detector_inverted",
+      "qtd": 1
+    },
+    {
+      "bloco": "standing_sign",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 1,
+  "hash": "82065f75a67ffaba",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

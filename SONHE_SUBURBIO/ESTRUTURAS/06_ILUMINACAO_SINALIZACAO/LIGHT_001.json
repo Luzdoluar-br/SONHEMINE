@@ -1,0 +1,85 @@
+{
+  "id": "LIGHT_001",
+  "estrutura_bedrock": "sonhe:light_001",
+  "nome": "Poste pescoço de ganso de ferro fundido",
+  "categoria": "ILUMINAÇÃO E SINALIZAÇÃO",
+  "pasta": "06_ILUMINACAO_SINALIZACAO",
+  "subcategoria": "Poste de rua",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 7,
+    "y": 12,
+    "z": 7
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "LIGHT_001",
+      "Poste ganso",
+      "Ferro fundido",
+      "com lanterna"
+    ]
+  },
+  "entrada": null,
+  "blocos": 24,
+  "estados_de_bloco": 15,
+  "materiais_principais": [
+    {
+      "bloco": "polished_blackstone_wall",
+      "qtd": 9
+    },
+    {
+      "bloco": "polished_blackstone_slab",
+      "qtd": 8
+    },
+    {
+      "bloco": "chiseled_polished_blackstone",
+      "qtd": 2
+    },
+    {
+      "bloco": "polished_blackstone",
+      "qtd": 1
+    },
+    {
+      "bloco": "lightning_rod",
+      "qtd": 1
+    },
+    {
+      "bloco": "polished_blackstone_stairs",
+      "qtd": 1
+    },
+    {
+      "bloco": "lantern",
+      "qtd": 1
+    },
+    {
+      "bloco": "standing_sign",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "d3f3ee07d5f0c185",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "HOUSE_001",
+  "estrutura_bedrock": "sonhe:house_001",
+  "nome": "Residência familiar de dois andares",
+  "categoria": "RESIDÊNCIAS",
+  "pasta": "01_RESIDENCIAS",
+  "subcategoria": "Sobrado familiar",
+  "uso": "COMPLETA",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 26,
+    "y": 13,
+    "z": 30
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 6,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "HOUSE_001",
+      "Casa familiar",
+      "Sobrado 2 pisos",
+      "com garagem"
+    ]
+  },
+  "entrada": {
+    "x": 9,
+    "y": 2,
+    "z": 7
+  },
+  "blocos": 1703,
+  "estados_de_bloco": 75,
+  "materiais_principais": [
+    {
+      "bloco": "birch_planks",
+      "qtd": 271
+    },
+    {
+      "bloco": "smooth_sandstone",
+      "qtd": 133
+    },
+    {
+      "bloco": "oak_planks",
+      "qtd": 126
+    },
+    {
+      "bloco": "brick_stairs",
+      "qtd": 112
+    },
+    {
+      "bloco": "oak_leaves",
+      "qtd": 86
+    },
+    {
+      "bloco": "brick_block",
+      "qtd": 84
+    },
+    {
+      "bloco": "dark_oak_planks",
+      "qtd": 84
+    },
+    {
+      "bloco": "brick_slab",
+      "qtd": 84
+    }
+  ],
+  "estranheza": 0,
+  "hash": "17af4f9f23be28aa",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

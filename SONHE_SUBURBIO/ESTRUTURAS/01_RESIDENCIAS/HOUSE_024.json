@@ -1,0 +1,89 @@
+{
+  "id": "HOUSE_024",
+  "estrutura_bedrock": "sonhe:house_024",
+  "nome": "Casa cubo branco com balanço sobre a entrada",
+  "categoria": "RESIDÊNCIAS",
+  "pasta": "01_RESIDENCIAS",
+  "subcategoria": "Residência moderna",
+  "uso": "COMPLETA",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 32,
+    "y": 12,
+    "z": 34
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 2,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "HOUSE_024",
+      "Casa Cubo",
+      "Balanco branco",
+      "Garagem e deck"
+    ]
+  },
+  "entrada": {
+    "x": 18,
+    "y": 2,
+    "z": 9
+  },
+  "blocos": 2409,
+  "estados_de_bloco": 71,
+  "materiais_principais": [
+    {
+      "bloco": "white_concrete",
+      "qtd": 320
+    },
+    {
+      "bloco": "light_gray_concrete",
+      "qtd": 310
+    },
+    {
+      "bloco": "oak_planks",
+      "qtd": 280
+    },
+    {
+      "bloco": "spruce_planks",
+      "qtd": 189
+    },
+    {
+      "bloco": "calcite",
+      "qtd": 186
+    },
+    {
+      "bloco": "birch_planks",
+      "qtd": 151
+    },
+    {
+      "bloco": "oak_leaves",
+      "qtd": 142
+    },
+    {
+      "bloco": "smooth_quartz_slab",
+      "qtd": 107
+    }
+  ],
+  "estranheza": 0,
+  "hash": "72b13b8ba84d9785",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

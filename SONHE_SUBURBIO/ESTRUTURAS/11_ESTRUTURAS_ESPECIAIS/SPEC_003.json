@@ -1,0 +1,89 @@
+{
+  "id": "SPEC_003",
+  "estrutura_bedrock": "sonhe:spec_003",
+  "nome": "Chalé de madeira sob lençóis",
+  "categoria": "ESTRUTURAS ESPECIAIS",
+  "pasta": "11_ESTRUTURAS_ESPECIAIS",
+  "subcategoria": "Casa abandonada",
+  "uso": "COMPLETA",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 28,
+    "y": 15,
+    "z": 28
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 4,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "SPEC_003",
+      "Chale do Lago",
+      "Cobertos pelo",
+      "tempo"
+    ]
+  },
+  "entrada": {
+    "x": 14,
+    "y": 2,
+    "z": 9
+  },
+  "blocos": 1702,
+  "estados_de_bloco": 58,
+  "materiais_principais": [
+    {
+      "bloco": "spruce_leaves",
+      "qtd": 414
+    },
+    {
+      "bloco": "short_grass",
+      "qtd": 197
+    },
+    {
+      "bloco": "spruce_stairs",
+      "qtd": 179
+    },
+    {
+      "bloco": "birch_planks",
+      "qtd": 172
+    },
+    {
+      "bloco": "oak_planks",
+      "qtd": 123
+    },
+    {
+      "bloco": "spruce_planks",
+      "qtd": 110
+    },
+    {
+      "bloco": "birch_leaves",
+      "qtd": 71
+    },
+    {
+      "bloco": "fern",
+      "qtd": 65
+    }
+  ],
+  "estranheza": 1,
+  "hash": "8a9d991dc7387ab0",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

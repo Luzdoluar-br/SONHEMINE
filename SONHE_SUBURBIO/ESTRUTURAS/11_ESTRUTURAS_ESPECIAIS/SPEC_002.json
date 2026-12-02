@@ -1,0 +1,89 @@
+{
+  "id": "SPEC_002",
+  "estrutura_bedrock": "sonhe:spec_002",
+  "nome": "Casa de varanda esquecida",
+  "categoria": "ESTRUTURAS ESPECIAIS",
+  "pasta": "11_ESTRUTURAS_ESPECIAIS",
+  "subcategoria": "Casa abandonada",
+  "uso": "COMPLETA",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 30,
+    "y": 14,
+    "z": 28
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 3,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "SPEC_002",
+      "Casa Varanda",
+      "Fechada desde",
+      "o verao"
+    ]
+  },
+  "entrada": {
+    "x": 15,
+    "y": 2,
+    "z": 10
+  },
+  "blocos": 1671,
+  "estados_de_bloco": 72,
+  "materiais_principais": [
+    {
+      "bloco": "deepslate_tile_stairs",
+      "qtd": 263
+    },
+    {
+      "bloco": "short_grass",
+      "qtd": 198
+    },
+    {
+      "bloco": "oak_planks",
+      "qtd": 152
+    },
+    {
+      "bloco": "tall_grass",
+      "qtd": 136
+    },
+    {
+      "bloco": "oak_leaves",
+      "qtd": 100
+    },
+    {
+      "bloco": "white_concrete",
+      "qtd": 99
+    },
+    {
+      "bloco": "birch_planks",
+      "qtd": 95
+    },
+    {
+      "bloco": "birch_leaves",
+      "qtd": 78
+    }
+  ],
+  "estranheza": 1,
+  "hash": "0c167c754a8a9f90",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

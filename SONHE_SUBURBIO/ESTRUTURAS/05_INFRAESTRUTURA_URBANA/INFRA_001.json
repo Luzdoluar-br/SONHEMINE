@@ -1,0 +1,85 @@
+{
+  "id": "INFRA_001",
+  "estrutura_bedrock": "sonhe:infra_001",
+  "nome": "Rua local reta de mão dupla (leste-oeste)",
+  "categoria": "INFRAESTRUTURA URBANA",
+  "pasta": "05_INFRAESTRUTURA_URBANA",
+  "subcategoria": "Trecho de rua",
+  "uso": "MODULAR",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 16,
+    "y": 6,
+    "z": 16
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 2,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "INFRA_001",
+      "Rua local",
+      "Leste-Oeste",
+      "Pista z 4-12"
+    ]
+  },
+  "entrada": null,
+  "blocos": 127,
+  "estados_de_bloco": 20,
+  "materiais_principais": [
+    {
+      "bloco": "smooth_stone_slab",
+      "qtd": 58
+    },
+    {
+      "bloco": "polished_andesite_slab",
+      "qtd": 29
+    },
+    {
+      "bloco": "oak_leaves",
+      "qtd": 10
+    },
+    {
+      "bloco": "andesite_slab",
+      "qtd": 7
+    },
+    {
+      "bloco": "spruce_fence",
+      "qtd": 6
+    },
+    {
+      "bloco": "short_grass",
+      "qtd": 4
+    },
+    {
+      "bloco": "oak_log",
+      "qtd": 3
+    },
+    {
+      "bloco": "stone_brick_wall",
+      "qtd": 2
+    }
+  ],
+  "estranheza": 0,
+  "hash": "546c4a2ad3a41e55",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

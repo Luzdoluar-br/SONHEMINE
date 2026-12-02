@@ -1,0 +1,85 @@
+{
+  "id": "ARCH_003",
+  "estrutura_bedrock": "sonhe:arch_003",
+  "nome": "Muro de pedra seca com passadiço",
+  "categoria": "ELEMENTOS ARQUITETÔNICOS",
+  "pasta": "07_ELEMENTOS_ARQUITETONICOS",
+  "subcategoria": "Muro",
+  "uso": "MODULAR",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 20,
+    "y": 9,
+    "z": 9
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 2,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "ARCH_003",
+      "Muro de pedra",
+      "seca c/ degrau",
+      "Passadico"
+    ]
+  },
+  "entrada": null,
+  "blocos": 284,
+  "estados_de_bloco": 26,
+  "materiais_principais": [
+    {
+      "bloco": "oak_leaves",
+      "qtd": 87
+    },
+    {
+      "bloco": "cobblestone",
+      "qtd": 50
+    },
+    {
+      "bloco": "stone",
+      "qtd": 25
+    },
+    {
+      "bloco": "andesite",
+      "qtd": 20
+    },
+    {
+      "bloco": "mossy_cobblestone",
+      "qtd": 17
+    },
+    {
+      "bloco": "tuff",
+      "qtd": 12
+    },
+    {
+      "bloco": "short_grass",
+      "qtd": 12
+    },
+    {
+      "bloco": "stone_stairs",
+      "qtd": 12
+    }
+  ],
+  "estranheza": 0,
+  "hash": "04000feeb8298d84",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

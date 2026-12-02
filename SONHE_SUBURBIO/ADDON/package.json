@@ -1,0 +1,15 @@
+{
+  "name": "sonhe-suburbio-addon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scripts do add-on SONHE Subúrbio (catálogo e galeria). Só tipos para conferência: nada disto vai dentro do pacote.",
+  "scripts": {
+    "tipos": "tsc -p tsconfig.json",
+    "testes": "node ../TESTES/testes_scripts.mjs"
+  },
+  "devDependencies": {
+    "@minecraft/server": "2.0.0",
+    "@minecraft/server-ui": "2.0.0",
+    "typescript": "^5.9.0"
+  }
+}

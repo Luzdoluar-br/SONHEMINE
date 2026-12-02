@@ -1,0 +1,69 @@
+{
+  "id": "INFRA_006",
+  "estrutura_bedrock": "sonhe:infra_006",
+  "nome": "Cruzamento em X com faixas de pedestres",
+  "categoria": "INFRAESTRUTURA URBANA",
+  "pasta": "05_INFRAESTRUTURA_URBANA",
+  "subcategoria": "Cruzamento",
+  "uso": "MODULAR",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 16,
+    "y": 2,
+    "z": 16
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "INFRA_006",
+      "Cruzamento X",
+      "4 bocas",
+      "Faixas"
+    ]
+  },
+  "entrada": null,
+  "blocos": 44,
+  "estados_de_bloco": 12,
+  "materiais_principais": [
+    {
+      "bloco": "smooth_stone_slab",
+      "qtd": 20
+    },
+    {
+      "bloco": "stone_brick_slab",
+      "qtd": 15
+    },
+    {
+      "bloco": "brick_slab",
+      "qtd": 8
+    },
+    {
+      "bloco": "standing_sign",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "07a8cfbf34feaea8",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

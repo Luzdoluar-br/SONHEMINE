@@ -1,0 +1,89 @@
+{
+  "id": "SPEC_001",
+  "estrutura_bedrock": "sonhe:spec_001",
+  "nome": "Sobrado abandonado de luz acesa",
+  "categoria": "ESTRUTURAS ESPECIAIS",
+  "pasta": "11_ESTRUTURAS_ESPECIAIS",
+  "subcategoria": "Casa abandonada",
+  "uso": "COMPLETA",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 30,
+    "y": 13,
+    "z": 30
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 4,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "SPEC_001",
+      "Casa 41",
+      "Sem moradores",
+      "luz acesa"
+    ]
+  },
+  "entrada": {
+    "x": 15,
+    "y": 2,
+    "z": 9
+  },
+  "blocos": 1976,
+  "estados_de_bloco": 72,
+  "materiais_principais": [
+    {
+      "bloco": "short_grass",
+      "qtd": 217
+    },
+    {
+      "bloco": "birch_planks",
+      "qtd": 210
+    },
+    {
+      "bloco": "oak_leaves",
+      "qtd": 119
+    },
+    {
+      "bloco": "oak_planks",
+      "qtd": 117
+    },
+    {
+      "bloco": "orange_poplar_leaves",
+      "qtd": 114
+    },
+    {
+      "bloco": "smooth_sandstone",
+      "qtd": 113
+    },
+    {
+      "bloco": "brick_stairs",
+      "qtd": 112
+    },
+    {
+      "bloco": "tall_grass",
+      "qtd": 96
+    }
+  ],
+  "estranheza": 1,
+  "hash": "b851ae42d17b323e",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

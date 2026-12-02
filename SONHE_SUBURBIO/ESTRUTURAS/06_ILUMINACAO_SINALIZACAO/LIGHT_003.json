@@ -1,0 +1,85 @@
+{
+  "id": "LIGHT_003",
+  "estrutura_bedrock": "sonhe:light_003",
+  "nome": "Poste duplo de carvalho escuro",
+  "categoria": "ILUMINAÇÃO E SINALIZAÇÃO",
+  "pasta": "06_ILUMINACAO_SINALIZACAO",
+  "subcategoria": "Poste de rua",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 11,
+    "y": 11,
+    "z": 7
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "LIGHT_003",
+      "Poste duplo",
+      "Carvalho escuro",
+      "2 lanternas"
+    ]
+  },
+  "entrada": null,
+  "blocos": 31,
+  "estados_de_bloco": 15,
+  "materiais_principais": [
+    {
+      "bloco": "cobblestone",
+      "qtd": 8
+    },
+    {
+      "bloco": "dark_oak_slab",
+      "qtd": 5
+    },
+    {
+      "bloco": "dark_oak_planks",
+      "qtd": 5
+    },
+    {
+      "bloco": "dark_oak_log",
+      "qtd": 4
+    },
+    {
+      "bloco": "cobblestone_wall",
+      "qtd": 2
+    },
+    {
+      "bloco": "dark_oak_stairs",
+      "qtd": 2
+    },
+    {
+      "bloco": "lantern",
+      "qtd": 2
+    },
+    {
+      "bloco": "mossy_cobblestone",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "6873f39e92b3926e",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

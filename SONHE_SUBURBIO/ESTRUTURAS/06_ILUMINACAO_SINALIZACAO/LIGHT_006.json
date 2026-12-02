@@ -1,0 +1,85 @@
+{
+  "id": "LIGHT_006",
+  "estrutura_bedrock": "sonhe:light_006",
+  "nome": "Poste de madeira com fiação e transformador",
+  "categoria": "ILUMINAÇÃO E SINALIZAÇÃO",
+  "pasta": "06_ILUMINACAO_SINALIZACAO",
+  "subcategoria": "Poste com fiação",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 11,
+    "y": 13,
+    "z": 7
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "LIGHT_006",
+      "Poste de rede",
+      "Fios e transf.",
+      "madeira"
+    ]
+  },
+  "entrada": null,
+  "blocos": 48,
+  "estados_de_bloco": 13,
+  "materiais_principais": [
+    {
+      "bloco": "spruce_log",
+      "qtd": 10
+    },
+    {
+      "bloco": "iron_chain",
+      "qtd": 10
+    },
+    {
+      "bloco": "gravel",
+      "qtd": 8
+    },
+    {
+      "bloco": "white_concrete",
+      "qtd": 6
+    },
+    {
+      "bloco": "spruce_planks",
+      "qtd": 5
+    },
+    {
+      "bloco": "iron_bars",
+      "qtd": 3
+    },
+    {
+      "bloco": "iron_block",
+      "qtd": 2
+    },
+    {
+      "bloco": "polished_andesite",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "f9139f899bf5a0b6",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

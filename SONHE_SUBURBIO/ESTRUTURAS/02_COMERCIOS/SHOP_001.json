@@ -1,0 +1,89 @@
+{
+  "id": "SHOP_001",
+  "estrutura_bedrock": "sonhe:shop_001",
+  "nome": "Mercadinho do Seu Zé",
+  "categoria": "COMÉRCIOS",
+  "pasta": "02_COMERCIOS",
+  "subcategoria": "Mercadinho",
+  "uso": "COMPLETA",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 30,
+    "y": 13,
+    "z": 26
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "SHOP_001",
+      "Mercadinho",
+      "Seu Ze",
+      "Fiado nao"
+    ]
+  },
+  "entrada": {
+    "x": 14,
+    "y": 2,
+    "z": 4
+  },
+  "blocos": 2288,
+  "estados_de_bloco": 75,
+  "materiais_principais": [
+    {
+      "bloco": "gray_concrete",
+      "qtd": 252
+    },
+    {
+      "bloco": "birch_planks",
+      "qtd": 236
+    },
+    {
+      "bloco": "white_terracotta",
+      "qtd": 233
+    },
+    {
+      "bloco": "light_gray_concrete",
+      "qtd": 210
+    },
+    {
+      "bloco": "jungle_leaves",
+      "qtd": 179
+    },
+    {
+      "bloco": "smooth_quartz",
+      "qtd": 148
+    },
+    {
+      "bloco": "oak_planks",
+      "qtd": 108
+    },
+    {
+      "bloco": "white_concrete",
+      "qtd": 100
+    }
+  ],
+  "estranheza": 0,
+  "hash": "c86984b23f1bb514",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

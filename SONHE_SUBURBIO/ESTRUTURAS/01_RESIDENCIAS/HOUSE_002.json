@@ -1,0 +1,89 @@
+{
+  "id": "HOUSE_002",
+  "estrutura_bedrock": "sonhe:house_002",
+  "nome": "Casa térrea de esquina azul-pálido",
+  "categoria": "RESIDÊNCIAS",
+  "pasta": "01_RESIDENCIAS",
+  "subcategoria": "Casa térrea",
+  "uso": "COMPLETA",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 26,
+    "y": 14,
+    "z": 28
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 10,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "HOUSE_002",
+      "Casa azul",
+      "Terrea c/",
+      "varanda"
+    ]
+  },
+  "entrada": {
+    "x": 13,
+    "y": 2,
+    "z": 7
+  },
+  "blocos": 1021,
+  "estados_de_bloco": 57,
+  "materiais_principais": [
+    {
+      "bloco": "deepslate_tile_stairs",
+      "qtd": 233
+    },
+    {
+      "bloco": "oak_planks",
+      "qtd": 129
+    },
+    {
+      "bloco": "white_concrete",
+      "qtd": 95
+    },
+    {
+      "bloco": "birch_planks",
+      "qtd": 81
+    },
+    {
+      "bloco": "birch_leaves",
+      "qtd": 68
+    },
+    {
+      "bloco": "short_grass",
+      "qtd": 56
+    },
+    {
+      "bloco": "stone_bricks",
+      "qtd": 52
+    },
+    {
+      "bloco": "spruce_planks",
+      "qtd": 39
+    }
+  ],
+  "estranheza": 0,
+  "hash": "2706c7468cc3621c",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}
