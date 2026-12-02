@@ -1,0 +1,46 @@
+{
+  "cargos": [
+    {"chave": "dono", "nome": "👑 ANÚBIS", "perms": "dono", "id": 1534589369711726794},
+    {"chave": "guardiao", "nome": "🛡️ Direção", "perms": "guardiao", "id": 1534589402917900318},
+    {"chave": "moderador", "nome": "⚙️ Guarda", "perms": "moderador", "id": 1534589426737479901},
+    {"chave": "silenciado", "nome": "🔇 Silenciado", "perms": "silenciado", "id": 1534589657273077800}
+  ],
+  "categorias": [
+    {
+      "chave": "despertar", "nome": "𝗗 𝗘 𝗦 𝗣 𝗘 𝗥 𝗧 𝗔 𝗥",
+      "canais": [
+        {"chave": "servidores", "funcao": "servidores", "nome": "♊☏-servidores-☏♊", "visibilidade": "leitura", "depois_de": "novidades",
+         "topico": "Todas as comunidades da rede Anúbis.", "aliases": ["servidores"],
+         "mensagem": {"titulo": "♊ A rede Anúbis ♊", "cor": "#B9A7D9", "texto": "{rede}"}}
+      ]
+    },
+    {
+      "chave": "suburbio", "nome": "𝗦 𝗨 𝗕 𝗨 𝗥 𝗕 𝗜 𝗢", "depois_de": "𝗣 𝗔 𝗦 𝗦 𝗔 𝗚 𝗘 𝗠",
+      "canais": [
+        {"chave": "apresentacoes", "nome": "🪪˳⌡apresentações", "topico": "Conte quem você é: o que joga, o que curte, o que sonhou esses dias. Uma mensagem por pessoa.", "aliases": ["apresentacoes", "se-apresente"],
+         "mensagem": {"titulo": "🪪 Quem chegou no Subúrbio?", "cor": "#B9A7D9", "texto": "Escreva uma mensagem sobre você, do jeito que quiser. Algumas ideias:\n\n• Como te chamam por aqui\n• O que você joga (Minecraft ou qualquer outra coisa)\n• Uma música, filme ou lugar que combina com você\n• O último sonho que você lembra\n\nSem pressa, sem obrigação. Quem chegou há pouco, fale com carinho: todo mundo já foi novo."}},
+        {"chave": "diario", "nome": "🌙˳⌡diário-de-sonhos", "tipo": "forum", "topico": "Conte um sonho, real ou inventado. Um post por sonho: título curto e o resto como vier. Nada explícito ou que machuque alguém.", "aliases": ["diario-de-sonhos"],
+         "mensagem": {"titulo": "📖 Como usar o diário", "cor": "#9B8CD9", "texto": "Aqui cabe todo tipo de sonho: o de ontem, o que se repete, o que você inventou acordado.\n\n**Um post por sonho.** Título curto (o que você viu, em poucas palavras) e o resto como vier.\n**Pesado?** Avise no começo do título com [aviso].\n**Nada** explícito ou que machuque alguém.\n\nQuando quiser comentar o sonho de alguém, responda dentro do post. A Madotsuki também lê. 🌙"}},
+        {"chave": "trilha", "nome": "🎵˳⌡trilha-onírica", "topico": "Músicas que combinam com sonho, subúrbio vazio e fim de tarde. Link e uma frase dizendo por quê.", "aliases": ["trilha", "musicas"],
+         "mensagem": {"titulo": "🎵 Trilha onírica", "cor": "#B9A7D9", "texto": "Mande a música que está tocando na sua cabeça: lo-fi, dreamcore, vaporwave, trilha de jogo, o que for.\n\n• Um link por mensagem, com uma frase sobre o motivo\n• Vale repetir artista, mas conte algo diferente\n• Para ouvir junto, use a call **🎧 rádio-onírica**"}},
+        {"chave": "outros_jogos", "nome": "🎮˳⌡outros-jogos", "topico": "Combine partidas de qualquer jogo, dentro ou fora do Minecraft.", "aliases": ["outros-jogos", "jogos"],
+         "mensagem": {"titulo": "🎮 Quem joga o quê?", "cor": "#B9A7D9", "texto": "O mundo do SONHE pode estar fechado, mas a gente continua jogando.\n\n• Diga o jogo, o horário e quantas pessoas faltam\n• Para jogar conversando, use a call **🎮 jogos**\n• Quem criou a chamada avisa quando fechar a sala"}},
+        {"chave": "statz", "nome": "🎲˳⌡statz-e-jogos", "topico": "Statz, níveis e jogos do bot: /daily, /perfil, /mines jogar.", "aliases": ["statz", "cassino"],
+         "mensagem": {"titulo": "⭐ Statz, XP e jogos", "cor": "#B9A7D9", "texto": "Tudo isso funciona só pelo Discord, não precisa do mundo aberto.\n\n**Como ganhar**\n• Conversar: cada mensagem rende XP e de 1 a 5 Statz (conta no máximo uma por minuto)\n• `/daily`: de 50 a 150 Statz por dia\n\n**Como usar**\n• `/perfil`: seu XP, Statz, amizade com a Madotsuki e casamento\n• `/mines jogar`: aposte Statz ou jogue por diversão (de 1 a 10 minas)\n• `/casar pedir`: pedir alguém em casamento (10.000 Statz de cada lado)\n\n**Cargos por XP**\n👋 Recém-chegado (0) → 🧭 Explorador (50) → 🔍 Investigador (200) → 🗝️ Guardião de Passagens (800) → 🌙 Veterano da Expedição (3.000) → ⭐ Lenda do Sonhe (10.000)"}},
+        {"chave": "enquetes", "nome": "🗳️˳⌡enquetes", "topico": "Pergunte e a comunidade vota. Use o botão + do Discord e escolha Criar enquete.", "aliases": ["enquetes"],
+         "mensagem": {"titulo": "🗳️ Enquetes", "cor": "#9B8CD9", "texto": "Quer saber o que a galera acha? Toque no **+** ao lado da caixa de mensagem e escolha **Criar enquete**.\n\nUma pergunta por enquete, com opções curtas. A votação mostra a vontade da comunidade; a decisão final sobre regras e eventos é da equipe."}},
+        {"chave": "eventos", "nome": "🎟️˳⌡eventos", "visibilidade": "leitura", "topico": "Eventos da comunidade, avisados pela equipe: noite de jogos, cinema em call, desenho coletivo.", "aliases": ["eventos"],
+         "mensagem": {"titulo": "🎟️ Eventos", "cor": "#B9A7D9", "texto": "A equipe avisa aqui quando houver evento: noite de jogos, cinema em call, desenho coletivo, campeonato de Mines, o que a comunidade pedir.\n\nTem ideia? Mande em **📮 sugestões**."}},
+        {"chave": "papo_madotsuki", "nome": "🌙˳⌡papo-com-a-madotsuki", "topico": "Marque a Madotsuki ou responda uma mensagem dela para conversar.", "aliases": ["papo-com-a-madotsuki", "madotsuki"],
+         "mensagem": {"titulo": "🌙 Papo com a Madotsuki", "cor": "#B9A7D9", "texto": "Marque a Madotsuki ou responda uma mensagem dela e ela conversa com você. Também funciona no privado.\n\nEla responde curto e do jeito dela, tem opinião e nem sempre está animada. É um sistema (uma IA), não é moderação: quem pune e decide é a equipe.\n\nQuanto mais vocês conversam, mais sobe a amizade (veja no `/perfil`)."}}
+      ]
+    },
+    {
+      "chave": "silencio", "nome": "𝗦 𝗜 𝗟 𝗘 𝗡 𝗖 𝗜 𝗢",
+      "canais": [
+        {"chave": "voz_jogos", "nome": "🎮˳⌡jogos", "tipo": "voz", "depois_de": "sala-reservada"},
+        {"chave": "voz_radio", "nome": "🎧˳⌡rádio-onírica", "tipo": "voz", "depois_de": "jogos"}
+      ]
+    }
+  ]
+}
