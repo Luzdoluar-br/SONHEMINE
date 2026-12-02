@@ -220,9 +220,11 @@ SONHEMINE/
     linhas = []
     for nome, _, cmds in mapa_de_modulos(RAIZ / "bot" / "cogs"):
         for c, d in cmds:
+            if c.startswith("/enviar_"):
+                c = "!" + c[1:]  # comandos de prefixo, não de barra
             linhas.append([f"`{c}`", limpar(d) or "(ver o módulo)", nome])
     g.tabela(["Comando", "O que faz", "Módulo"], linhas, [4.4, 9.0, 3.0])
-    g.p("Além dos comandos de barra, há botões persistentes (aceite, abrir/fechar tíquete) e as rotas HTTP da ponte. Os comandos `/enviar_diretrizes`, `/enviar_painel_tickets` e `/enviar_aceite` são de **uso único da equipe**, para postar as mensagens fixas.")
+    g.p("Além dos comandos de barra, há botões persistentes (aceite, abrir/fechar tíquete) e as rotas HTTP da ponte. Os comandos `!enviar_diretrizes`, `!enviar_painel_tickets` e `!enviar_aceite` são **comandos de prefixo** (com `!`, digitados como mensagem) de **uso único da equipe**, para postar as mensagens fixas.")
 
     # ------------------------------------------------------------------ 14
     g.cap("Organizar e manter o servidor")
