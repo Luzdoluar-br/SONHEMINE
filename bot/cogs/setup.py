@@ -21,6 +21,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
+import canais
 import config
 import database
 from cogs.tickets import PainelTickets, embed_painel_tickets
@@ -33,6 +34,19 @@ CUSTOM_ID_AVISO_PASSAGENS = "sonhe:aviso:passagens"
 
 OK, AVISO, ERRO = "ok", "aviso", "erro"
 ICONES = {OK: "✅", AVISO: "⚠️", ERRO: "❌"}
+
+# Nome (normalizado) dos canais criados pelo blueprint do SUBÚRBIO; conferidos por nome no diagnóstico.
+CANAIS_DA_COMUNIDADE = (
+    ("servidores", "lista da rede"),
+    ("apresentacoes", "apresentações"),
+    ("diario-de-sonhos", "diário de sonhos"),
+    ("trilha-onirica", "trilha onírica"),
+    ("outros-jogos", "outros jogos"),
+    ("statz-e-jogos", "Statz e jogos"),
+    ("enquetes", "enquetes"),
+    ("eventos", "eventos"),
+    ("papo-com-a-madotsuki", "papo com a Madotsuki"),
+)
 
 PERMISSOES_BOT = (
     ("manage_roles", "Gerenciar cargos", ERRO),
@@ -181,10 +195,16 @@ async def coletar_diagnostico(bot, guild) -> list[tuple[str, str]]:
     """Lista de (status, texto). Só nomes e contagens: nunca valores de variáveis nem chaves."""
     itens: list[tuple[str, str]] = []
 
-    canais = _constantes("CHANNEL_")
-    faltam = [n for n, i in canais.items() if guild.get_channel(i) is None]
-    itens.append((ERRO, f"Canais não encontrados ({len(faltam)} de {len(canais)}): {_lista(faltam)}") if faltam
-                 else (OK, f"Canais: {len(canais)} de {len(canais)} encontrados"))
+    canais_cfg = _constantes("CHANNEL_")
+    faltam = [n for n, i in canais_cfg.items() if guild.get_channel(i) is None]
+    itens.append((ERRO, f"Canais não encontrados ({len(faltam)} de {len(canais_cfg)}): {_lista(faltam)}") if faltam
+                 else (OK, f"Canais: {len(canais_cfg)} de {len(canais_cfg)} encontrados"))
+
+    # Canais que nasceram depois do config.py: achados pelo nome, sem ID chumbado.
+    sem_nome = [t for t, _ in CANAIS_DA_COMUNIDADE if canais.localizar_canal(guild, t) is None]
+    itens.append((AVISO, f"Canais da comunidade não achados pelo nome: {_lista(sem_nome)}. "
+                         "Se foram renomeados, a Madotsuki só deixa de citá-los; nada quebra.") if sem_nome
+                 else (OK, f"Canais da comunidade achados pelo nome: {len(CANAIS_DA_COMUNIDADE)} de {len(CANAIS_DA_COMUNIDADE)}"))
 
     cargos = _constantes("ROLE_")
     faltam = [n for n, i in cargos.items() if guild.get_role(i) is None]

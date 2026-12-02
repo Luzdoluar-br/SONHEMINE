@@ -53,6 +53,20 @@ CREATE TABLE IF NOT EXISTS estado (
     valor TEXT NOT NULL
 );
 
+-- Memória curta da Madotsuki: as últimas trocas por (canal, pessoa), para a conversa
+-- continuar depois de um deploy/restart. Poucas linhas, com validade, e a pessoa
+-- apaga tudo com /esquecer. NUNCA compartilhada com outro bot.
+CREATE TABLE IF NOT EXISTS memoria_conversa (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    canal_id  INTEGER NOT NULL,
+    user_id   INTEGER NOT NULL,
+    papel     TEXT NOT NULL,
+    conteudo  TEXT NOT NULL,
+    criado_em TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_memoria_chave ON memoria_conversa(canal_id, user_id, id);
+CREATE INDEX IF NOT EXISTS idx_memoria_usuario ON memoria_conversa(user_id);
+
 -- Auction House — ver AUCTION_HOUSE.md pra arquitetura completa. O ITEM em
 -- si nunca é guardado aqui (fica em dynamic properties do mundo, no lado
 -- Minecraft) — essas duas tabelas só espelham preço/status do anúncio e
@@ -192,6 +206,64 @@ async def cooldown_mensagem_ok(user_id: int, segundos: int) -> bool:
         )
         await db.commit()
         return True
+
+
+# ── Memória curta da conversa (Madotsuki) ─────────────────────────────────────
+MEMORIA_TAMANHO_MAX_TEXTO = 1500
+
+
+async def memoria_carregar(canal_id: int, user_id: int, limite: int, dias_validade: int) -> list[dict]:
+    """Últimas mensagens dessa conversa (mais antiga primeiro), só as que ainda estão na validade.
+    Sempre começa por uma fala da pessoa, para manter a alternância exigida pela API."""
+    corte = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias_validade)).isoformat()
+    async with aiosqlite.connect(CAMINHO_DB) as db:
+        cursor = await db.execute(
+            "SELECT papel, conteudo FROM ("
+            "  SELECT id, papel, conteudo FROM memoria_conversa"
+            "  WHERE canal_id = ? AND user_id = ? AND criado_em >= ? ORDER BY id DESC LIMIT ?"
+            ") ORDER BY id ASC",
+            (canal_id, user_id, corte, limite),
+        )
+        linhas = [{"role": papel, "content": conteudo} for papel, conteudo in await cursor.fetchall()]
+    while linhas and linhas[0]["role"] != "user":
+        linhas.pop(0)
+    return linhas
+
+
+async def memoria_gravar(canal_id: int, user_id: int, fala: str, resposta: str, limite: int):
+    """Guarda a troca (pessoa + Madotsuki) e apaga o que passou do limite dessa conversa."""
+    agora = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    async with aiosqlite.connect(CAMINHO_DB) as db:
+        await db.executemany(
+            "INSERT INTO memoria_conversa (canal_id, user_id, papel, conteudo, criado_em) VALUES (?, ?, ?, ?, ?)",
+            [
+                (canal_id, user_id, "user", fala[:MEMORIA_TAMANHO_MAX_TEXTO], agora),
+                (canal_id, user_id, "assistant", resposta[:MEMORIA_TAMANHO_MAX_TEXTO], agora),
+            ],
+        )
+        await db.execute(
+            "DELETE FROM memoria_conversa WHERE canal_id = ? AND user_id = ? AND id NOT IN ("
+            "  SELECT id FROM memoria_conversa WHERE canal_id = ? AND user_id = ? ORDER BY id DESC LIMIT ?)",
+            (canal_id, user_id, canal_id, user_id, limite),
+        )
+        await db.commit()
+
+
+async def memoria_apagar_usuario(user_id: int) -> int:
+    """/esquecer: apaga tudo que a Madotsuki guardou dessa pessoa. Devolve quantas linhas saíram."""
+    async with aiosqlite.connect(CAMINHO_DB) as db:
+        cursor = await db.execute("DELETE FROM memoria_conversa WHERE user_id = ?", (user_id,))
+        await db.commit()
+        return cursor.rowcount
+
+
+async def memoria_limpar_antigas(dias_validade: int) -> int:
+    """Faxina: tira tudo que passou da validade (rodada ao iniciar o bot)."""
+    corte = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias_validade)).isoformat()
+    async with aiosqlite.connect(CAMINHO_DB) as db:
+        cursor = await db.execute("DELETE FROM memoria_conversa WHERE criado_em < ?", (corte,))
+        await db.commit()
+        return cursor.rowcount
 
 
 async def criar_proposta(proponente_id: int, alvo_id: int):

@@ -15,6 +15,7 @@ import random
 import discord
 from discord.ext import commands
 
+import canais
 import config
 
 log = logging.getLogger("sonhe")
@@ -139,6 +140,22 @@ class Greet(commands.Cog):
         except discord.HTTPException:
             log.exception("Falha ao enviar mensagem de sala-de-estar para %s", member)
 
+    @staticmethod
+    def _linhas_suburbio(guild: discord.Guild) -> str:
+        """Depois de liberar a Passagem: apresentar-se, contar um sonho, conversar com a Madotsuki.
+        Canais achados por nome; os que não existirem (ou foram renomeados) simplesmente ficam de fora."""
+        itens = (
+            ("apresentacoes", "🪪 Apresente-se — {c}\n"),
+            ("diario-de-sonhos", "🌙 Conte um sonho — {c}\n"),
+            ("papo-com-a-madotsuki", "💬 Converse com a Madotsuki — {c}\n"),
+        )
+        linhas = ""
+        for trecho, modelo in itens:
+            canal = canais.localizar_canal(guild, trecho)
+            if canal is not None:
+                linhas += modelo.format(c=canal.mention)
+        return linhas.rstrip("\n") + "\n" if linhas else ""
+
     def _embed_boas_vindas_1(self, member: discord.Member) -> discord.Embed:
         guild = member.guild
 
@@ -153,7 +170,8 @@ class Greet(commands.Cog):
             f"📚 Arquivos e documentação — <#{config.CHANNEL_O_QUE_E_ISSO_ID}>\n"
             f"📼 Registros de Desenvolvimento — <#{config.CHANNEL_NOVIDADES_ID}>\n"
             f"🚪 Acesso à Primeira Passagem — <#{config.CHANNEL_PASSAGEM_ID}>\n"
-            f"🤝 Como contribuir — <#{config.CHANNEL_FACA_PARTE_ID}>\n\n"
+            f"🤝 Como contribuir — <#{config.CHANNEL_FACA_PARTE_ID}>\n"
+            f"{self._linhas_suburbio(guild)}\n"
             "━━━━━━━━━━━━━━━━ <a:Nuvens:1536408711386632263> ━━━━━━━━━━━━━━━━\n\n"
             "🌙 Bons sonhos. <a:Patrick:1536408771335557140>"
         )

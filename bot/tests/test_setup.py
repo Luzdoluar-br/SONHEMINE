@@ -173,7 +173,7 @@ def test_painel_existe(estado):
 
 
 # ── diagnóstico ──────────────────────────────────────────────────────────────
-def guild_falso(*, sem_canal=None, sem_cargo=None, cargo_alto=None, permissoes=None, bot_pos=50):
+def guild_falso(*, sem_nome=None, sem_canal=None, sem_cargo=None, cargo_alto=None, permissoes=None, bot_pos=50):
     ids_canais = set(setup._constantes("CHANNEL_").values())
     ids_cargos = set(setup._constantes("ROLE_").values())
     if sem_canal:
@@ -191,6 +191,7 @@ def guild_falso(*, sem_canal=None, sem_cargo=None, cargo_alto=None, permissoes=N
         get_channel=lambda i: object() if i in ids_canais else None,
         get_role=lambda i: Cargo(i, pos(i), f"r{i}") if i in ids_cargos else None,
         me=eu,
+        channels=[types.SimpleNamespace(name=f"🌙˳⌡{t}") for t, _ in setup.CANAIS_DA_COMUNIDADE if t != sem_nome],
     )
 
 
@@ -235,6 +236,13 @@ def test_diagnostico_acha_canal_e_cargo_faltando(monkeypatch):
     itens = diag(monkeypatch, guild_falso(sem_canal="CHANNEL_LOGS_ID", sem_cargo="ROLE_GUARDA_ID"))
     erros = " | ".join(so(itens, setup.ERRO))
     assert "CHANNEL_LOGS_ID" in erros and "ROLE_GUARDA_ID" in erros
+
+
+def test_diagnostico_confere_canais_da_comunidade_por_nome(monkeypatch):
+    itens = diag(monkeypatch, guild_falso(sem_nome="eventos"))
+    assert any("eventos" in t for t in so(itens, setup.AVISO))  # só aviso: sem o canal nada quebra
+    itens_ok = diag(monkeypatch, guild_falso())
+    assert any("achados pelo nome" in t for t in so(itens_ok, setup.OK))
 
 
 def test_diagnostico_hierarquia_e_permissoes(monkeypatch):

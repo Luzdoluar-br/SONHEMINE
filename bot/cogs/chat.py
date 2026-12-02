@@ -3,8 +3,10 @@ SONHE — Chat humano (Madotsuki)
 Responde quando: mencionam o bot, respondem a uma mensagem dele, ou mandam DM.
 
 Usa a API da Anthropic direto (biblioteca `anthropic`), sem framework de agente —
-é só uma chamada simples com histórico curto por canal/usuário, guardado em memória
-(reseta se o bot reiniciar; não precisa de banco de dados pra isso).
+uma chamada simples com histórico curto por canal/usuário. O histórico fica na RAM (com teto) e as últimas
+trocas também no banco (`memoria_conversa`), então a conversa continua depois de um deploy. Validade de
+7 dias, 12 mensagens por conversa, e a pessoa apaga tudo com /esquecer. Memória própria da Madotsuki:
+nunca compartilhada com outro bot.
 
 Mesmo esquema do cérebro da Kiza: a Anthropic vai primeiro (se há chave viva) e, se não deu, entra a cadeia de
 provedores gratuitos (GOOGLE_API_KEY, NVIDIA_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY... com CEREBRO_PROVEDOR e
@@ -16,21 +18,36 @@ import os
 import random
 import re
 import time
-from collections import defaultdict, deque
+from collections import OrderedDict, deque
 
 import anthropic
 import discord
 from anthropic import AsyncAnthropic
+from discord import app_commands
 from discord.ext import commands
 
 import config
 import database
+import seguranca
 from cerebro import provedores as provs
-from persona import SYSTEM_PROMPT
+from persona import SYSTEM_PROMPT, montar_prompt
 
 RE_TAG_SOLTA = re.compile(r"</?(thinking|think|reasoning)>", re.IGNORECASE)
 
 MAX_HISTORICO = 12  # quantidade de mensagens (usuário+bot) guardadas por conversa
+MEMORIA_VALIDADE_DIAS = 7  # depois disso a Madotsuki "esquece" a conversa sozinha
+MAX_CONVERSAS_RAM = 300  # teto de conversas em memória (as menos usadas saem; as do banco voltam sob demanda)
+INTERVALO_MIN_POR_PESSOA = 4.0  # segundos entre falas aceitas da mesma pessoa (custo da API e farm de amizade)
+
+
+class _Historicos(OrderedDict):
+    """Conversas recentes por (canal, pessoa). Cria a fila vazia ao acessar e descarta as menos usadas além do teto."""
+
+    def __missing__(self, chave):
+        self[chave] = deque(maxlen=MAX_HISTORICO)
+        while len(self) > MAX_CONVERSAS_RAM:
+            self.popitem(last=False)
+        return self[chave]
 
 # Gatilho de diagnóstico: só dispara com essa frase exata (nada mais, nada menos)
 # e só pra Direção/ANÚBIS — evita que qualquer membro puxe a config interna do bot pelo chat.
@@ -56,9 +73,62 @@ class Chat(commands.Cog):
         print(f"[chat] cérebro: {self._resumo_cerebro()}")
         self._iniciado_em = discord.utils.utcnow()
         # histórico por (canal_id, autor_id) — DM e canal de servidor tratados igual
-        self.historico: dict[tuple[int, int], deque] = defaultdict(
-            lambda: deque(maxlen=MAX_HISTORICO)
-        )
+        self.historico = _Historicos()
+        self._ocupados: set[int] = set()  # pessoas com resposta em andamento (uma por vez)
+        self._ultima_fala: dict[int, float] = {}  # pessoa -> instante (monotonic) da última fala aceita
+
+    async def cog_load(self):
+        try:
+            apagadas = await database.memoria_limpar_antigas(MEMORIA_VALIDADE_DIAS)
+            if apagadas:
+                print(f"[chat] memória: {apagadas} linha(s) vencida(s) removida(s)")
+        except Exception as e:  # noqa: BLE001 — faxina nunca derruba o bot
+            print(f"[chat] memória: faxina falhou ({type(e).__name__})")
+
+    def _contexto_do_canal(self, canal) -> str:
+        """dm | sala | papo | jogo | padrao. Por NOME quando não há ID, para não depender de ID que o bot não conhece."""
+        if isinstance(canal, discord.DMChannel):
+            return "dm"
+        if getattr(canal, "id", None) == config.CHANNEL_CHAT_MINE_ID:
+            return "jogo"
+        if getattr(canal, "id", None) == config.CHANNEL_SALA_DE_ESTAR_ID:
+            return "sala"
+        nome = (getattr(canal, "name", "") or "").lower()
+        return "papo" if "madotsuki" in nome else "padrao"
+
+    def _pode_falar_agora(self, user_id: int) -> bool:
+        """Uma resposta por vez e intervalo mínimo por pessoa. Quem passa disso é ignorado em silêncio."""
+        agora = time.monotonic()
+        if user_id in self._ocupados:
+            return False
+        if agora - self._ultima_fala.get(user_id, -1e9) < INTERVALO_MIN_POR_PESSOA:
+            return False
+        self._ultima_fala[user_id] = agora
+        if len(self._ultima_fala) > 2000:  # poda simples: o mapa não cresce para sempre
+            for uid in [u for u, t in self._ultima_fala.items() if agora - t > 600]:
+                self._ultima_fala.pop(uid, None)
+        return True
+
+    async def _carregar_memoria(self, chave: tuple[int, int]):
+        """Na primeira fala depois de um restart (ou depois de sair do teto), traz as trocas do banco."""
+        if chave in self.historico:
+            self.historico.move_to_end(chave)
+            return
+        try:
+            linhas = await database.memoria_carregar(chave[0], chave[1], MAX_HISTORICO, MEMORIA_VALIDADE_DIAS)
+        except Exception as e:  # noqa: BLE001
+            print(f"[chat] memória: não consegui ler o banco ({type(e).__name__})")
+            linhas = []
+        self.historico[chave].extend(linhas)
+
+    @app_commands.command(name="esquecer", description="A Madotsuki apaga tudo o que guardou das suas conversas com ela.")
+    async def esquecer(self, interaction: discord.Interaction):
+        apagadas = await database.memoria_apagar_usuario(interaction.user.id)
+        for chave in [c for c in self.historico if c[1] == interaction.user.id]:
+            self.historico.pop(chave, None)
+        texto = ("Pronto, apaguei o que eu lembrava de você." if apagadas
+                 else "Eu nem tinha nada guardado de você.")
+        await interaction.response.send_message(texto, ephemeral=True)
 
     def _roteador(self) -> "provs.Roteador | None":
         """Cadeia de provedores gratuitos a partir das variáveis de ambiente. None se não houver nenhuma chave."""
@@ -195,22 +265,33 @@ class Chat(commands.Cog):
         texto_limpo = re.sub(rf"<@!?{self.bot.user.id}>", "", message.content).strip()
 
         if texto_limpo == FRASE_STATUS and self._autorizado(message.author):
-            await message.channel.send(embed=self._embed_status())
+            await message.channel.send(embed=self._embed_status(), allowed_mentions=seguranca.NAO_MENCIONAR)
             return
 
+        # Só o sistema pode pôr o marcador [CARGO:...]; o que a pessoa digitar assim é descartado.
+        texto_limpo = seguranca.remover_marcadores_de_cargo(texto_limpo)
         if not texto_limpo:
             texto_limpo = "(a pessoa só te mencionou/mandou mensagem sem texto, tipo só um oi)"
+
+        if not self._pode_falar_agora(message.author.id):
+            return  # uma resposta por vez e intervalo mínimo por pessoa
 
         cargo = "ADMIN" if self._eh_administracao(message.author) else "MEMBRO"
         texto_com_cargo = f"[CARGO:{cargo}] {texto_limpo}"
 
         chave = (message.channel.id, message.author.id)
+        contexto = self._contexto_do_canal(message.channel)
 
-        async with message.channel.typing():
-            resposta = await self._gerar_resposta(chave, texto_com_cargo)
+        self._ocupados.add(message.author.id)
+        try:
+            await self._carregar_memoria(chave)
+            async with message.channel.typing():
+                resposta = await self._gerar_resposta(chave, texto_com_cargo, contexto)
+        finally:
+            self._ocupados.discard(message.author.id)
 
         if not resposta:
-            await message.channel.send(random.choice(FALLBACKS_ERRO))
+            await message.channel.send(random.choice(FALLBACKS_ERRO), allowed_mentions=seguranca.NAO_MENCIONAR)
             return
 
         # Só grava os dois turnos no histórico depois de confirmar sucesso —
@@ -218,6 +299,10 @@ class Chat(commands.Cog):
         # alternância exigida pela Messages API na próxima chamada.
         self.historico[chave].append({"role": "user", "content": texto_com_cargo})
         self.historico[chave].append({"role": "assistant", "content": resposta})
+        try:
+            await database.memoria_gravar(chave[0], chave[1], texto_com_cargo, resposta, MAX_HISTORICO)
+        except Exception as e:  # noqa: BLE001 — sem memória a conversa segue; só não sobrevive ao restart
+            print(f"[chat] memória: não consegui gravar ({type(e).__name__})")
         await database.ajustar_amizade(message.author.id, config.AMIZADE_POR_CONVERSA)
 
         # Quebra em mensagens curtas — gente real não manda um textão só.
@@ -230,24 +315,25 @@ class Chat(commands.Cog):
                 await asyncio.sleep(random.uniform(0.8, 2.0))
                 async with message.channel.typing():
                     await asyncio.sleep(min(len(parte) * 0.02, 1.5))
-            await message.channel.send(parte)
+            await message.channel.send(parte, allowed_mentions=seguranca.NAO_MENCIONAR)
 
-    async def _gerar_resposta(self, chave, texto_novo: str) -> str | None:
+    async def _gerar_resposta(self, chave, texto_novo: str, contexto: str = "padrao") -> str | None:
         """Anthropic primeiro (se há chave viva) e, se não deu, a cadeia de provedores. None = frase curta de erro."""
         mensagens = [*self.historico[chave], {"role": "user", "content": texto_novo}]
-        texto = await self._chamar_anthropic(mensagens)
+        prompt = montar_prompt(contexto)
+        texto = await self._chamar_anthropic(mensagens, prompt)
         if not texto:
-            texto = await self._chamar_provedores(mensagens)
+            texto = await self._chamar_provedores(mensagens, prompt)
         return texto or None
 
-    async def _chamar_anthropic(self, mensagens: list[dict]) -> str | None:
+    async def _chamar_anthropic(self, mensagens: list[dict], prompt: str = SYSTEM_PROMPT) -> str | None:
         if self.client is None or self._chave_morta or time.monotonic() < self._pausado_ate:
             return None
         try:
             resposta = await self.client.messages.create(
                 model=config.CLAUDE_MODEL,
                 max_tokens=400,
-                system=SYSTEM_PROMPT,
+                system=prompt,
                 messages=mensagens,
             )
         except (anthropic.AuthenticationError, anthropic.PermissionDeniedError):
@@ -278,12 +364,12 @@ class Chat(commands.Cog):
         )
         return texto.strip() or None
 
-    async def _chamar_provedores(self, mensagens: list[dict]) -> str | None:
+    async def _chamar_provedores(self, mensagens: list[dict], prompt: str = SYSTEM_PROMPT) -> str | None:
         """Cadeia de provedores (Google, NVIDIA, Groq, OpenRouter...): reserva da Anthropic e, sem chave dela, o cérebro todo."""
         rot = self._roteador()
         if rot is None or not rot.cadeia:
             return None
-        msgs = [{"role": "system", "content": SYSTEM_PROMPT}, *mensagens]
+        msgs = [{"role": "system", "content": prompt}, *mensagens]
         try:
             resp = await rot.completar(msgs, max_tokens=400, temperatura=0.8)
         except Exception as e:  # a cadeia já trata erro de provedor; isto é só para nunca derrubar a conversa

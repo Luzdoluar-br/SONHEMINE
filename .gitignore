@@ -4,3 +4,15 @@ __pycache__/
 node_modules/
 _saida/
 _render/
+
+# segredos e bancos locais: nunca no repositório
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.sqlite
+secrets.json
+variables.json
+*.pem
+*.key

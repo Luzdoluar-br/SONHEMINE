@@ -57,6 +57,7 @@ from discord.ext import commands
 
 import config
 import database
+import seguranca
 
 log = logging.getLogger("sonhe")
 
@@ -161,7 +162,8 @@ class Bridge(commands.Cog):
             return await handler(request)
         if not config.BRIDGE_SECRET:
             return web.json_response({"erro": "BRIDGE_SECRET não configurado no bot"}, status=503)
-        if request.headers.get("Authorization") != f"Bearer {config.BRIDGE_SECRET}":
+        cabecalho = request.headers.get("Authorization", "")
+        if not seguranca.comparar_segredo(cabecalho, f"Bearer {config.BRIDGE_SECRET}"):
             return web.json_response({"erro": "não autorizado"}, status=401)
         return await handler(request)
 
@@ -231,19 +233,21 @@ class Bridge(commands.Cog):
             return web.json_response({"erro": "canal do Discord indisponível"}, status=503)
 
         webhook = await self._obter_webhook(canal)
-        nome_exibido = jogador
+        nome_exibido = seguranca.nome_webhook_seguro(jogador)
         texto = discord.utils.escape_markdown(mensagem)[:2000]
 
         try:
+            # allowed_mentions=none: «@everyone» digitado no jogo nunca pode virar ping no Discord.
             if webhook:
                 await webhook.send(
                     content=texto,
-                    username=nome_exibido[:80],
+                    username=nome_exibido,
                     avatar_url=await self._resolver_avatar(jogador),
+                    allowed_mentions=seguranca.NAO_MENCIONAR,
                 )
             else:
                 # Sem permissão de webhook: cai pro envio normal do bot, sem spoofing.
-                await canal.send(f"**{nome_exibido}**\n{texto}")
+                await canal.send(f"**{nome_exibido}**\n{texto}", allowed_mentions=seguranca.NAO_MENCIONAR)
         except discord.HTTPException:
             log.exception("Bridge: falha ao enviar mensagem do Minecraft pro Discord.")
             return web.json_response({"erro": "falha ao enviar"}, status=502)
@@ -465,8 +469,13 @@ class Bridge(commands.Cog):
             return
         if not message.content:
             return
+        # clean_content troca <@123>/<#123> pelos nomes; limpar_para_minecraft tira «§» e controles
+        # (senão alguém no Discord formata ou "assina" o chat do jogo com códigos de cor).
+        texto = seguranca.limpar_para_minecraft(message.clean_content)
+        if not texto:
+            return
         self.fila_para_minecraft.append(
-            {"tipo": "mensagem", "autor": message.author.display_name[:32], "mensagem": message.content[:400]}
+            {"tipo": "mensagem", "autor": seguranca.limpar_para_minecraft(message.author.display_name, 32) or "Discord", "mensagem": texto}
         )
 
     # ── /inventario ──────────────────────────────────────────
