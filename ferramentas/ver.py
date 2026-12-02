@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 """Renderiza vistas de conferência de uma estrutura.  python -I ferramentas/ver.py HOUSE_001 [frente ne so topo c0 c1 o:x,y,z,direcao]
    ou folhas de contato: python -I ferramentas/ver.py --folha HOUSE_001 HOUSE_002 ...   |   --folha HOUSE
+sol = render real (Creator Tools) ao pôr do sol; noite = o mesmo de noite (mostra como a luz da peça funciona). ~45 s cada.
 cN = planta do andar N (c0 = térreo, c1 = 2º andar): corta acima do pé-direito do andar."""
 import pathlib
 import sys
@@ -38,6 +39,9 @@ def main(argv):
     for v in vistas:
         if v in ("frente", "ne", "so", "topo"):
             print(fotos.tirar(l, pasta, (v,))[0])
+        elif v in ("sol", "noite"):             # render real do Creator Tools: pôr do sol (luz de fim de tarde) ou noite
+            r = l.construir(pasta / v, visao="three-quarter", ambiente="plains", hora="sunset" if v == "sol" else "night")
+            print(r.get("png") or r)
         elif v.startswith("c") and v[1:].isdigit():
             n = int(v[1:])
             print(fotos.corte(l, pasta, 1 + 4 * n + 3, nome="corte%d" % n))

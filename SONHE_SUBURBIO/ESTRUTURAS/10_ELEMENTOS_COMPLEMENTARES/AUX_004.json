@@ -1,0 +1,85 @@
+{
+  "id": "AUX_004",
+  "estrutura_bedrock": "sonhe:aux_004",
+  "nome": "Caixa d'água elevada",
+  "categoria": "ELEMENTOS COMPLEMENTARES",
+  "pasta": "10_ELEMENTOS_COMPLEMENTARES",
+  "subcategoria": "Caixa d'água",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 11,
+    "y": 12,
+    "z": 11
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "AUX_004",
+      "Caixa d'agua",
+      "Torre elevada",
+      "Escada de mao"
+    ]
+  },
+  "entrada": null,
+  "blocos": 156,
+  "estados_de_bloco": 18,
+  "materiais_principais": [
+    {
+      "bloco": "white_concrete",
+      "qtd": 51
+    },
+    {
+      "bloco": "stone_brick_wall",
+      "qtd": 44
+    },
+    {
+      "bloco": "smooth_stone_slab",
+      "qtd": 25
+    },
+    {
+      "bloco": "light_blue_concrete",
+      "qtd": 21
+    },
+    {
+      "bloco": "ladder",
+      "qtd": 6
+    },
+    {
+      "bloco": "short_grass",
+      "qtd": 6
+    },
+    {
+      "bloco": "lightning_rod",
+      "qtd": 1
+    },
+    {
+      "bloco": "white_tulip",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "d2bf375338113a8e",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

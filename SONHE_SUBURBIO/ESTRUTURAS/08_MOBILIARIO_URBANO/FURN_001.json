@@ -1,0 +1,73 @@
+{
+  "id": "FURN_001",
+  "estrutura_bedrock": "sonhe:furn_001",
+  "nome": "Banco de praça de ripas",
+  "categoria": "MOBILIÁRIO URBANO",
+  "pasta": "08_MOBILIARIO_URBANO",
+  "subcategoria": "Banco",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 9,
+    "y": 3,
+    "z": 8
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "FURN_001",
+      "Banco ripado",
+      "Abeto e ferro",
+      "Para 3 pessoas"
+    ]
+  },
+  "entrada": null,
+  "blocos": 21,
+  "estados_de_bloco": 12,
+  "materiais_principais": [
+    {
+      "bloco": "spruce_slab",
+      "qtd": 9
+    },
+    {
+      "bloco": "polished_blackstone_wall",
+      "qtd": 6
+    },
+    {
+      "bloco": "dark_oak_slab",
+      "qtd": 3
+    },
+    {
+      "bloco": "polished_blackstone_slab",
+      "qtd": 2
+    },
+    {
+      "bloco": "standing_sign",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "d33d3bda61d16209",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

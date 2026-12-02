@@ -1,0 +1,77 @@
+{
+  "id": "FURN_006",
+  "estrutura_bedrock": "sonhe:furn_006",
+  "nome": "Lixeira dupla de calçada",
+  "categoria": "MOBILIÁRIO URBANO",
+  "pasta": "08_MOBILIARIO_URBANO",
+  "subcategoria": "Lixeira",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 9,
+    "y": 3,
+    "z": 7
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "FURN_006",
+      "Lixeira",
+      "Comum e azul",
+      "Tampa de ferro"
+    ]
+  },
+  "entrada": null,
+  "blocos": 10,
+  "estados_de_bloco": 10,
+  "materiais_principais": [
+    {
+      "bloco": "cauldron",
+      "qtd": 2
+    },
+    {
+      "bloco": "iron_trapdoor",
+      "qtd": 2
+    },
+    {
+      "bloco": "gray_concrete",
+      "qtd": 2
+    },
+    {
+      "bloco": "blue_concrete",
+      "qtd": 2
+    },
+    {
+      "bloco": "azalea_leaves",
+      "qtd": 1
+    },
+    {
+      "bloco": "standing_sign",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "bb383b0763b14a74",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

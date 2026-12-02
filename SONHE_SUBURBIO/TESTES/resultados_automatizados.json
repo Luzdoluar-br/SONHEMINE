@@ -1,78 +1,78 @@
 {
- "total": 135,
- "falhas": 0,
+ "total": 165,
+ "falhas": 12,
  "itens": [
   [
    "A. Estruturas (.mcstructure relido do disco)",
    "contagem RESIDÊNCIAS = 45",
-   true,
+   false,
    "geradas 4 de 45"
   ],
   [
    "A. Estruturas (.mcstructure relido do disco)",
    "contagem COMÉRCIOS = 25",
-   true,
+   false,
    "geradas 1 de 25"
   ],
   [
    "A. Estruturas (.mcstructure relido do disco)",
    "contagem INSTITUIÇÕES = 15",
-   true,
+   false,
    "geradas 0 de 15"
   ],
   [
    "A. Estruturas (.mcstructure relido do disco)",
    "contagem ESPAÇOS PÚBLICOS = 20",
-   true,
+   false,
    "geradas 0 de 20"
   ],
   [
    "A. Estruturas (.mcstructure relido do disco)",
    "contagem INFRAESTRUTURA URBANA = 35",
-   true,
+   false,
    "geradas 4 de 35"
   ],
   [
    "A. Estruturas (.mcstructure relido do disco)",
    "contagem ILUMINAÇÃO E SINALIZAÇÃO = 20",
-   true,
+   false,
    "geradas 6 de 20"
   ],
   [
    "A. Estruturas (.mcstructure relido do disco)",
    "contagem ELEMENTOS ARQUITETÔNICOS = 35",
-   true,
+   false,
    "geradas 4 de 35"
   ],
   [
    "A. Estruturas (.mcstructure relido do disco)",
    "contagem MOBILIÁRIO URBANO = 25",
-   true,
-   "geradas 0 de 25"
+   false,
+   "geradas 6 de 25"
   ],
   [
    "A. Estruturas (.mcstructure relido do disco)",
    "contagem VEGETAÇÃO = 35",
-   true,
-   "geradas 0 de 35"
+   false,
+   "geradas 5 de 35"
   ],
   [
    "A. Estruturas (.mcstructure relido do disco)",
    "contagem ELEMENTOS COMPLEMENTARES = 15",
-   true,
-   "geradas 0 de 15"
+   false,
+   "geradas 4 de 15"
   ],
   [
    "A. Estruturas (.mcstructure relido do disco)",
    "contagem ESTRUTURAS ESPECIAIS = 30",
-   true,
+   false,
    "geradas 4 de 30"
   ],
   [
    "A. Estruturas (.mcstructure relido do disco)",
    "total = 300",
-   true,
-   "geradas 23"
+   false,
+   "geradas 38"
   ],
   [
    "A. Estruturas (.mcstructure relido do disco)",
@@ -95,6 +95,66 @@
   [
    "A. Estruturas (.mcstructure relido do disco)",
    "ARCH_004: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "AUX_001: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "AUX_002: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "AUX_003: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "AUX_004: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "FURN_001: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "FURN_002: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "FURN_003: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "FURN_004: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "FURN_005: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "FURN_006: integridade, orientação, placa, auditoria",
    true,
    ""
   ],
@@ -214,6 +274,36 @@
   ],
   [
    "A. Estruturas (.mcstructure relido do disco)",
+   "VEG_001: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "VEG_002: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "VEG_003: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "VEG_004: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
+   "VEG_005: integridade, orientação, placa, auditoria",
+   true,
+   ""
+  ],
+  [
+   "A. Estruturas (.mcstructure relido do disco)",
    "sem estruturas idênticas (hash do arquivo)",
    true,
    "[]"
@@ -245,6 +335,66 @@
   [
    "B. Documentação individual",
    "ARCH_004: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "AUX_001: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "AUX_002: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "AUX_003: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "AUX_004: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "FURN_001: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "FURN_002: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "FURN_003: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "FURN_004: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "FURN_005: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "FURN_006: ficha completa e específica",
    true,
    "faltam []; genéricos []; curtos []"
   ],
@@ -363,6 +513,36 @@
    "faltam []; genéricos []; curtos []"
   ],
   [
+   "B. Documentação individual",
+   "VEG_001: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "VEG_002: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "VEG_003: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "VEG_004: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
+   "B. Documentação individual",
+   "VEG_005: ficha completa e específica",
+   true,
+   "faltam []; genéricos []; curtos []"
+  ],
+  [
    "D. Pacotes entregues (.mcaddon / .mcworld)",
    "SONHE_SUBURBIO.mcaddon existe",
    true,
@@ -394,7 +574,7 @@
   ],
   [
    "D. Pacotes entregues (.mcaddon / .mcworld)",
-   "mcaddon: 23 estruturas (.mcstructure) = 23 geradas",
+   "mcaddon: 38 estruturas (.mcstructure) = 38 geradas",
    true,
    ""
   ],
@@ -810,7 +990,7 @@
    "F. Scripts do add-on (Script API estável)",
    "node: testes de lógica dos scripts com a API simulada",
    true,
-   "atÃ¡logo: busca por ID e por nome sem acento\nGaleria: 23 lotes\n  ok  galeria: dados coerentes (N_LOTES, unidades sem sobreposiÃ§Ã£o, estrutura dentro do lote)\n  ok  galeria: constrÃ³i todos os lotes na ordem, com Ã¡rea de carregamento pareada, structure load certo e textos de placa\n  ok  galeria: retoma de onde parou e nÃ£o reconstrÃ³i o que jÃ¡ estÃ¡ pronto\n  ok  galeria: se a Ã¡rea nunca carrega, desiste do lote, limpa a Ã¡rea e segue (sem travar)\n  ok  galeria: guia teleporta para o lote certo, de frente para o sul (lendo a placa), e vai ao prÃ³ximo/anterior\n\n12 testes passaram, 0 falharam\n"
+   "brar\n  ok  catálogo: busca por ID e por nome sem acento\nGaleria: 38 lotes\n  ok  galeria: dados coerentes (N_LOTES, unidades sem sobreposição, estrutura dentro do lote)\n  ok  galeria: constrói todos os lotes na ordem, com área de carregamento pareada, structure load certo e textos de placa\n  ok  galeria: retoma de onde parou e não reconstrói o que já está pronto\n  ok  galeria: se a área nunca carrega, desiste do lote, limpa a área e segue (sem travar)\n  ok  galeria: guia teleporta para o lote certo, de frente para o sul (lendo a placa), e vai ao próximo/anterior\n\n12 testes passaram, 0 falharam\n"
   ]
  ]
 }

@@ -1,0 +1,73 @@
+{
+  "id": "VEG_003",
+  "estrutura_bedrock": "sonhe:veg_003",
+  "nome": "Ipê rosa",
+  "categoria": "VEGETAÇÃO",
+  "pasta": "09_VEGETACAO",
+  "subcategoria": "Árvore",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 13,
+    "y": 15,
+    "z": 13
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "VEG_003",
+      "Ipe rosa",
+      "Copa estreita",
+      "Petalas rosa"
+    ]
+  },
+  "entrada": null,
+  "blocos": 147,
+  "estados_de_bloco": 12,
+  "materiais_principais": [
+    {
+      "bloco": "cherry_leaves",
+      "qtd": 118
+    },
+    {
+      "bloco": "pink_carpet",
+      "qtd": 14
+    },
+    {
+      "bloco": "cherry_log",
+      "qtd": 8
+    },
+    {
+      "bloco": "pink_petals",
+      "qtd": 6
+    },
+    {
+      "bloco": "standing_sign",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "b64b04c7d21aa643",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

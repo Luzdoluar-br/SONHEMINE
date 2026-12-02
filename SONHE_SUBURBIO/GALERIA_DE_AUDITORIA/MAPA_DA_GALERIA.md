@@ -49,11 +49,41 @@ Grade de 10 colunas por categoria (56 blocos por unidade). Frente de toda estrut
 | ARCH_003 | Muro de pedra seca com passadiço | 140, 562 | 130, 583 | 20×9×9 |
 | ARCH_004 | Muro de cobogó | 196, 562 | 186, 584 | 20×7×8 |
 
+## MOBILIÁRIO URBANO (FURN)
+
+| ID | Nome | Marcador (x, z) | Estrutura: canto noroeste (x, z) | Tamanho x×y×z |
+|---|---|---|---|---|
+| FURN_001 | Banco de praça de ripas | 28, 674 | 23, 696 | 9×3×8 |
+| FURN_002 | Ponto de ônibus coberto | 84, 674 | 77, 695 | 14×6×9 |
+| FURN_003 | Telefone público (orelhão) | 140, 674 | 135, 696 | 9×6×8 |
+| FURN_004 | Caixa de correio de rua | 196, 674 | 191, 696 | 9×6×7 |
+| FURN_005 | Bebedouro de coluna | 252, 674 | 247, 696 | 9×4×8 |
+| FURN_006 | Lixeira dupla de calçada | 308, 674 | 303, 696 | 9×3×7 |
+
+## VEGETAÇÃO (VEG)
+
+| ID | Nome | Marcador (x, z) | Estrutura: canto noroeste (x, z) | Tamanho x×y×z |
+|---|---|---|---|---|
+| VEG_001 | Carvalho de rua | 28, 786 | 20, 804 | 15×12×15 |
+| VEG_002 | Ipê amarelo | 84, 786 | 77, 805 | 13×13×13 |
+| VEG_003 | Ipê rosa | 140, 786 | 133, 805 | 13×15×13 |
+| VEG_004 | Cerejeira de calçada | 196, 786 | 188, 804 | 15×10×15 |
+| VEG_005 | Mangueira de quintal | 252, 786 | 244, 804 | 15×10×15 |
+
+## ELEMENTOS COMPLEMENTARES (AUX)
+
+| ID | Nome | Marcador (x, z) | Estrutura: canto noroeste (x, z) | Tamanho x×y×z |
+|---|---|---|---|---|
+| AUX_001 | Varal de quintal | 28, 898 | 21, 919 | 14×6×9 |
+| AUX_002 | Balanço de quintal | 84, 898 | 77, 919 | 14×5×10 |
+| AUX_003 | Casinha de cachorro | 140, 898 | 135, 919 | 10×5×9 |
+| AUX_004 | Caixa d'água elevada | 196, 898 | 190, 918 | 11×12×11 |
+
 ## ESTRUTURAS ESPECIAIS (SPEC)
 
 | ID | Nome | Marcador (x, z) | Estrutura: canto noroeste (x, z) | Tamanho x×y×z |
 |---|---|---|---|---|
-| SPEC_001 | Sobrado abandonado de luz acesa | 28, 842 | 13, 853 | 30×13×30 |
-| SPEC_002 | Casa de varanda esquecida | 84, 842 | 69, 854 | 30×14×28 |
-| SPEC_003 | Chalé de madeira sob lençóis | 140, 842 | 126, 854 | 28×15×28 |
-| SPEC_004 | Bangalô rosa e o carro sob o lençol | 196, 842 | 179, 854 | 34×10×28 |
+| SPEC_001 | Sobrado abandonado de luz acesa | 28, 1010 | 13, 1021 | 30×13×30 |
+| SPEC_002 | Casa de varanda esquecida | 84, 1010 | 69, 1022 | 30×14×28 |
+| SPEC_003 | Chalé de madeira sob lençóis | 140, 1010 | 126, 1022 | 28×15×28 |
+| SPEC_004 | Bangalô rosa e o carro sob o lençol | 196, 1010 | 179, 1022 | 34×10×28 |

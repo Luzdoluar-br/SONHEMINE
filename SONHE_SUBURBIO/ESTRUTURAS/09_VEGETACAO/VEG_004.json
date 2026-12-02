@@ -1,0 +1,73 @@
+{
+  "id": "VEG_004",
+  "estrutura_bedrock": "sonhe:veg_004",
+  "nome": "Cerejeira de calçada",
+  "categoria": "VEGETAÇÃO",
+  "pasta": "09_VEGETACAO",
+  "subcategoria": "Árvore",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 15,
+    "y": 10,
+    "z": 15
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "VEG_004",
+      "Cerejeira",
+      "3 andares",
+      "Cerca de pe"
+    ]
+  },
+  "entrada": null,
+  "blocos": 164,
+  "estados_de_bloco": 14,
+  "materiais_principais": [
+    {
+      "bloco": "cherry_leaves",
+      "qtd": 116
+    },
+    {
+      "bloco": "pink_carpet",
+      "qtd": 26
+    },
+    {
+      "bloco": "cherry_fence",
+      "qtd": 13
+    },
+    {
+      "bloco": "cherry_log",
+      "qtd": 8
+    },
+    {
+      "bloco": "standing_sign",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "bbae9d04d943b47e",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

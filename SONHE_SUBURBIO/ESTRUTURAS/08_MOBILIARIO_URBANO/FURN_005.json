@@ -1,0 +1,69 @@
+{
+  "id": "FURN_005",
+  "estrutura_bedrock": "sonhe:furn_005",
+  "nome": "Bebedouro de coluna",
+  "categoria": "MOBILIÁRIO URBANO",
+  "pasta": "08_MOBILIARIO_URBANO",
+  "subcategoria": "Bebedouro",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 9,
+    "y": 4,
+    "z": 8
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "FURN_005",
+      "Bebedouro",
+      "Coluna de pedra",
+      "Agua e bacia"
+    ]
+  },
+  "entrada": null,
+  "blocos": 13,
+  "estados_de_bloco": 9,
+  "materiais_principais": [
+    {
+      "bloco": "stone_brick_slab",
+      "qtd": 9
+    },
+    {
+      "bloco": "cauldron",
+      "qtd": 2
+    },
+    {
+      "bloco": "polished_andesite",
+      "qtd": 1
+    },
+    {
+      "bloco": "standing_sign",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "3d60666ce6e75f90",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

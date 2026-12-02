@@ -1,6 +1,6 @@
 # Catálogo geral das estruturas — Subúrbio de SONHE
 
-Biblioteca de **23 estruturas** (meta: 300). Orientação oficial: **frente = NORTE**, origem no canto noroeste (ver `PADRAO_DE_ORIENTACAO.md`). Cada estrutura tem ficha técnica (`.md`), metadados (`.json`) e o arquivo `.mcstructure` na pasta da categoria. Estado de auditoria inicial de todas: **PENDENTE**.
+Biblioteca de **38 estruturas** (meta: 300). Orientação oficial: **frente = NORTE**, origem no canto noroeste (ver `PADRAO_DE_ORIENTACAO.md`). Cada estrutura tem ficha técnica (`.md`), metadados (`.json`) e o arquivo `.mcstructure` na pasta da categoria. Estado de auditoria inicial de todas: **PENDENTE**.
 
 | Categoria | Pasta | Quantidade |
 |---|---|---|
@@ -11,9 +11,9 @@ Biblioteca de **23 estruturas** (meta: 300). Orientação oficial: **frente = NO
 | INFRAESTRUTURA URBANA | `ESTRUTURAS/05_INFRAESTRUTURA_URBANA/` | 4 / 35 |
 | ILUMINAÇÃO E SINALIZAÇÃO | `ESTRUTURAS/06_ILUMINACAO_SINALIZACAO/` | 6 / 20 |
 | ELEMENTOS ARQUITETÔNICOS | `ESTRUTURAS/07_ELEMENTOS_ARQUITETONICOS/` | 4 / 35 |
-| MOBILIÁRIO URBANO | `ESTRUTURAS/08_MOBILIARIO_URBANO/` | 0 / 25 |
-| VEGETAÇÃO | `ESTRUTURAS/09_VEGETACAO/` | 0 / 35 |
-| ELEMENTOS COMPLEMENTARES | `ESTRUTURAS/10_ELEMENTOS_COMPLEMENTARES/` | 0 / 15 |
+| MOBILIÁRIO URBANO | `ESTRUTURAS/08_MOBILIARIO_URBANO/` | 6 / 25 |
+| VEGETAÇÃO | `ESTRUTURAS/09_VEGETACAO/` | 5 / 35 |
+| ELEMENTOS COMPLEMENTARES | `ESTRUTURAS/10_ELEMENTOS_COMPLEMENTARES/` | 4 / 15 |
 | ESTRUTURAS ESPECIAIS | `ESTRUTURAS/11_ESTRUTURAS_ESPECIAIS/` | 4 / 30 |
 
 ## RESIDÊNCIAS
@@ -74,16 +74,31 @@ Biblioteca de **23 estruturas** (meta: 300). Orientação oficial: **frente = NO
 
 | ID | Nome | Subcategoria | Uso | Tamanho (x×y×z) | Estr. | Ficha |
 |---|---|---|---|---|---|---|
+| FURN_001 | Banco de praça de ripas | Banco | INDIVIDUAL | 9×3×8 | 0 | [ficha](../ESTRUTURAS/08_MOBILIARIO_URBANO/FURN_001.md) |
+| FURN_002 | Ponto de ônibus coberto | Abrigo | INDIVIDUAL | 14×6×9 | 0 | [ficha](../ESTRUTURAS/08_MOBILIARIO_URBANO/FURN_002.md) |
+| FURN_003 | Telefone público (orelhão) | Telefone | INDIVIDUAL | 9×6×8 | 0 | [ficha](../ESTRUTURAS/08_MOBILIARIO_URBANO/FURN_003.md) |
+| FURN_004 | Caixa de correio de rua | Correio | INDIVIDUAL | 9×6×7 | 0 | [ficha](../ESTRUTURAS/08_MOBILIARIO_URBANO/FURN_004.md) |
+| FURN_005 | Bebedouro de coluna | Bebedouro | INDIVIDUAL | 9×4×8 | 0 | [ficha](../ESTRUTURAS/08_MOBILIARIO_URBANO/FURN_005.md) |
+| FURN_006 | Lixeira dupla de calçada | Lixeira | INDIVIDUAL | 9×3×7 | 0 | [ficha](../ESTRUTURAS/08_MOBILIARIO_URBANO/FURN_006.md) |
 
 ## VEGETAÇÃO
 
 | ID | Nome | Subcategoria | Uso | Tamanho (x×y×z) | Estr. | Ficha |
 |---|---|---|---|---|---|---|
+| VEG_001 | Carvalho de rua | Árvore | INDIVIDUAL | 15×12×15 | 0 | [ficha](../ESTRUTURAS/09_VEGETACAO/VEG_001.md) |
+| VEG_002 | Ipê amarelo | Árvore | INDIVIDUAL | 13×13×13 | 0 | [ficha](../ESTRUTURAS/09_VEGETACAO/VEG_002.md) |
+| VEG_003 | Ipê rosa | Árvore | INDIVIDUAL | 13×15×13 | 0 | [ficha](../ESTRUTURAS/09_VEGETACAO/VEG_003.md) |
+| VEG_004 | Cerejeira de calçada | Árvore | INDIVIDUAL | 15×10×15 | 0 | [ficha](../ESTRUTURAS/09_VEGETACAO/VEG_004.md) |
+| VEG_005 | Mangueira de quintal | Árvore | INDIVIDUAL | 15×10×15 | 0 | [ficha](../ESTRUTURAS/09_VEGETACAO/VEG_005.md) |
 
 ## ELEMENTOS COMPLEMENTARES
 
 | ID | Nome | Subcategoria | Uso | Tamanho (x×y×z) | Estr. | Ficha |
 |---|---|---|---|---|---|---|
+| AUX_001 | Varal de quintal | Varal | INDIVIDUAL | 14×6×9 | 1 | [ficha](../ESTRUTURAS/10_ELEMENTOS_COMPLEMENTARES/AUX_001.md) |
+| AUX_002 | Balanço de quintal | Brinquedo | INDIVIDUAL | 14×5×10 | 0 | [ficha](../ESTRUTURAS/10_ELEMENTOS_COMPLEMENTARES/AUX_002.md) |
+| AUX_003 | Casinha de cachorro | Casinha | INDIVIDUAL | 10×5×9 | 0 | [ficha](../ESTRUTURAS/10_ELEMENTOS_COMPLEMENTARES/AUX_003.md) |
+| AUX_004 | Caixa d'água elevada | Caixa d'água | INDIVIDUAL | 11×12×11 | 0 | [ficha](../ESTRUTURAS/10_ELEMENTOS_COMPLEMENTARES/AUX_004.md) |
 
 ## ESTRUTURAS ESPECIAIS
 

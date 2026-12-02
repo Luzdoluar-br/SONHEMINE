@@ -1,0 +1,69 @@
+{
+  "id": "VEG_002",
+  "estrutura_bedrock": "sonhe:veg_002",
+  "nome": "Ipê amarelo",
+  "categoria": "VEGETAÇÃO",
+  "pasta": "09_VEGETACAO",
+  "subcategoria": "Árvore",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 13,
+    "y": 13,
+    "z": 13
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "VEG_002",
+      "Ipe amarelo",
+      "Copa dourada",
+      "Petalas no chao"
+    ]
+  },
+  "entrada": null,
+  "blocos": 221,
+  "estados_de_bloco": 9,
+  "materiais_principais": [
+    {
+      "bloco": "yellow_poplar_leaves",
+      "qtd": 193
+    },
+    {
+      "bloco": "yellow_carpet",
+      "qtd": 17
+    },
+    {
+      "bloco": "jungle_log",
+      "qtd": 10
+    },
+    {
+      "bloco": "standing_sign",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "4c10d3767c213a79",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

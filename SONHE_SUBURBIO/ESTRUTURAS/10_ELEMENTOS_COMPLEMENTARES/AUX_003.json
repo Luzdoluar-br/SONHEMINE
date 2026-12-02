@@ -1,0 +1,85 @@
+{
+  "id": "AUX_003",
+  "estrutura_bedrock": "sonhe:aux_003",
+  "nome": "Casinha de cachorro",
+  "categoria": "ELEMENTOS COMPLEMENTARES",
+  "pasta": "10_ELEMENTOS_COMPLEMENTARES",
+  "subcategoria": "Casinha",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 10,
+    "y": 5,
+    "z": 9
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "AUX_003",
+      "Casinha",
+      "Abeto e telha",
+      "Cama vermelha"
+    ]
+  },
+  "entrada": null,
+  "blocos": 58,
+  "estados_de_bloco": 15,
+  "materiais_principais": [
+    {
+      "bloco": "dark_oak_slab",
+      "qtd": 21
+    },
+    {
+      "bloco": "spruce_planks",
+      "qtd": 15
+    },
+    {
+      "bloco": "short_grass",
+      "qtd": 11
+    },
+    {
+      "bloco": "dark_oak_stairs",
+      "qtd": 4
+    },
+    {
+      "bloco": "cornflower",
+      "qtd": 2
+    },
+    {
+      "bloco": "red_carpet",
+      "qtd": 1
+    },
+    {
+      "bloco": "dark_oak_planks",
+      "qtd": 1
+    },
+    {
+      "bloco": "red_nether_brick_slab",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "1a55d1b32c623acb",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

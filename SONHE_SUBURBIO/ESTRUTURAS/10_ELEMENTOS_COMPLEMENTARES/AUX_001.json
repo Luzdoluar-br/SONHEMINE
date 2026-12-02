@@ -1,0 +1,85 @@
+{
+  "id": "AUX_001",
+  "estrutura_bedrock": "sonhe:aux_001",
+  "nome": "Varal de quintal",
+  "categoria": "ELEMENTOS COMPLEMENTARES",
+  "pasta": "10_ELEMENTOS_COMPLEMENTARES",
+  "subcategoria": "Varal",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 14,
+    "y": 6,
+    "z": 9
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "AUX_001",
+      "Varal",
+      "3 lencois",
+      "Todos brancos"
+    ]
+  },
+  "entrada": null,
+  "blocos": 47,
+  "estados_de_bloco": 11,
+  "materiais_principais": [
+    {
+      "bloco": "white_stained_glass_pane",
+      "qtd": 12
+    },
+    {
+      "bloco": "short_grass",
+      "qtd": 12
+    },
+    {
+      "bloco": "spruce_fence",
+      "qtd": 8
+    },
+    {
+      "bloco": "iron_chain",
+      "qtd": 8
+    },
+    {
+      "bloco": "spruce_slab",
+      "qtd": 2
+    },
+    {
+      "bloco": "dandelion",
+      "qtd": 2
+    },
+    {
+      "bloco": "barrel",
+      "qtd": 1
+    },
+    {
+      "bloco": "oxeye_daisy",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 1,
+  "hash": "622aa2b230b25e69",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

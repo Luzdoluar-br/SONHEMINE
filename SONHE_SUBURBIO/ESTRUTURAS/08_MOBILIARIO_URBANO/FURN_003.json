@@ -1,0 +1,85 @@
+{
+  "id": "FURN_003",
+  "estrutura_bedrock": "sonhe:furn_003",
+  "nome": "Telefone público (orelhão)",
+  "categoria": "MOBILIÁRIO URBANO",
+  "pasta": "08_MOBILIARIO_URBANO",
+  "subcategoria": "Telefone",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 9,
+    "y": 6,
+    "z": 8
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "FURN_003",
+      "Orelhao",
+      "Concha vermelha",
+      "Luz acesa"
+    ]
+  },
+  "entrada": null,
+  "blocos": 30,
+  "estados_de_bloco": 12,
+  "materiais_principais": [
+    {
+      "bloco": "smooth_red_sandstone",
+      "qtd": 15
+    },
+    {
+      "bloco": "smooth_red_sandstone_slab",
+      "qtd": 8
+    },
+    {
+      "bloco": "polished_blackstone_wall",
+      "qtd": 2
+    },
+    {
+      "bloco": "polished_andesite_slab",
+      "qtd": 1
+    },
+    {
+      "bloco": "black_concrete",
+      "qtd": 1
+    },
+    {
+      "bloco": "gray_concrete",
+      "qtd": 1
+    },
+    {
+      "bloco": "lantern",
+      "qtd": 1
+    },
+    {
+      "bloco": "standing_sign",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "0918ad3b015931ff",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

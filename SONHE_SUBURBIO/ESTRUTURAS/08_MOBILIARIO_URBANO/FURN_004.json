@@ -1,0 +1,85 @@
+{
+  "id": "FURN_004",
+  "estrutura_bedrock": "sonhe:furn_004",
+  "nome": "Caixa de correio de rua",
+  "categoria": "MOBILIÁRIO URBANO",
+  "pasta": "08_MOBILIARIO_URBANO",
+  "subcategoria": "Correio",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 9,
+    "y": 6,
+    "z": 7
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "FURN_004",
+      "Correio",
+      "Pilar azul",
+      "Coleta carta"
+    ]
+  },
+  "entrada": null,
+  "blocos": 22,
+  "estados_de_bloco": 12,
+  "materiais_principais": [
+    {
+      "bloco": "blue_concrete",
+      "qtd": 8
+    },
+    {
+      "bloco": "stone_brick_slab",
+      "qtd": 4
+    },
+    {
+      "bloco": "smooth_stone_slab",
+      "qtd": 4
+    },
+    {
+      "bloco": "light_blue_concrete",
+      "qtd": 2
+    },
+    {
+      "bloco": "black_concrete",
+      "qtd": 1
+    },
+    {
+      "bloco": "white_concrete",
+      "qtd": 1
+    },
+    {
+      "bloco": "azalea_leaves",
+      "qtd": 1
+    },
+    {
+      "bloco": "standing_sign",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "1fd15ec942415d3f",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}

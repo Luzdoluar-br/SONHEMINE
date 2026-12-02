@@ -1,0 +1,85 @@
+{
+  "id": "FURN_002",
+  "estrutura_bedrock": "sonhe:furn_002",
+  "nome": "Ponto de ônibus coberto",
+  "categoria": "MOBILIÁRIO URBANO",
+  "pasta": "08_MOBILIARIO_URBANO",
+  "subcategoria": "Abrigo",
+  "uso": "INDIVIDUAL",
+  "versao": "1.0.0",
+  "tamanho": {
+    "x": 14,
+    "y": 6,
+    "z": 9
+  },
+  "origem": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "descricao": "canto noroeste, camada de terreno (y=0)"
+  },
+  "orientacao": {
+    "frente": "NORTE",
+    "traseira": "SUL",
+    "direita": "LESTE",
+    "esquerda": "OESTE",
+    "rotacao_ao_carregar": "0_degrees"
+  },
+  "placa": {
+    "x": 1,
+    "y": 1,
+    "z": 0,
+    "direcao": "norte",
+    "linhas": [
+      "FURN_002",
+      "Ponto de onibus",
+      "Abrigo coberto",
+      "Banco, lampiao"
+    ]
+  },
+  "entrada": null,
+  "blocos": 98,
+  "estados_de_bloco": 15,
+  "materiais_principais": [
+    {
+      "bloco": "smooth_stone_slab",
+      "qtd": 53
+    },
+    {
+      "bloco": "polished_blackstone_wall",
+      "qtd": 16
+    },
+    {
+      "bloco": "glass_pane",
+      "qtd": 10
+    },
+    {
+      "bloco": "blue_concrete",
+      "qtd": 8
+    },
+    {
+      "bloco": "polished_andesite",
+      "qtd": 5
+    },
+    {
+      "bloco": "spruce_slab",
+      "qtd": 3
+    },
+    {
+      "bloco": "lantern",
+      "qtd": 1
+    },
+    {
+      "bloco": "white_concrete",
+      "qtd": 1
+    }
+  ],
+  "estranheza": 0,
+  "hash": "0a83d65819ba6202",
+  "auditoria": {
+    "estado": "PENDENTE",
+    "problemas": "",
+    "modificacoes": "",
+    "observacoes": ""
+  }
+}
