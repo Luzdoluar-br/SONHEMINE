@@ -10,12 +10,22 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# ── Token ──────────────────────────────────────────────
-BOT_TOKEN = os.getenv("BOT_TOKEN")
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
-BRIDGE_SECRET = os.getenv("BRIDGE_SECRET")  # autentica as chamadas addon -> bridge HTTP
+# ── Token e chaves ─────────────────────────────────────
+def _variavel(nome: str) -> str:
+    """Lê uma variável de ambiente tolerando espaço sobrando no nome ou no valor (comum ao colar no painel da Railway)."""
+    return next((v.strip() for k, v in os.environ.items() if k.strip() == nome and v.strip()), "")
+
+
+BOT_TOKEN = _variavel("BOT_TOKEN") or None
+# Chave da IA (Anthropic), igual à da Kiza: vale CEREBRO_API_KEY ou ANTHROPIC_API_KEY. Sem chave, só a conversa fica fora do ar
+# (a Madotsuki responde uma frase curta de erro); o resto do bot funciona.
+ANTHROPIC_API_KEY = _variavel("CEREBRO_API_KEY") or _variavel("ANTHROPIC_API_KEY") or None
+BRIDGE_SECRET = _variavel("BRIDGE_SECRET") or None  # autentica as chamadas addon -> bridge HTTP
 VALIDADE_CODIGO_VINCULO_MINUTOS = 15  # tempo que o jogador tem pra usar o código do !vincular no Discord
-CLAUDE_MODEL = "claude-sonnet-5"
+# Modelo da conversa: CEREBRO_MODELO (como na Kiza). claude-sonnet-5-5 (padrão) · claude-haiku-5-5 (bem mais barato) · claude-opus-5-5 (o mais esperto)
+CLAUDE_MODEL = _variavel("CEREBRO_MODELO") or "claude-sonnet-5-5"
+if not CLAUDE_MODEL.startswith("claude-"):  # sobrou um modelo de outro provedor na variável: ignora
+    CLAUDE_MODEL = "claude-sonnet-5-5"
 
 # ── Servidor ───────────────────────────────────────────
 GUILD_ID = 1533795652600070174  # ID do servidor Discord do SONHE

@@ -266,7 +266,8 @@ python ../ANUBIS/tools/aplicar_servidor.py
     g.sec("Variáveis (Railway > Variables)")
     g.tabela(["Variável", "Para que serve"], [
         ["`BOT_TOKEN`", "Token do bot Madotsuki."],
-        ["`ANTHROPIC_API_KEY`", "A conversa da Madotsuki."],
+        ["`CEREBRO_API_KEY` (ou `ANTHROPIC_API_KEY`)", "A conversa da Madotsuki, no mesmo esquema da Kiza. Se as duas existirem, vale a `CEREBRO_API_KEY`. Sem chave, só a conversa fica desligada."],
+        ["`CEREBRO_MODELO`", "Opcional: modelo da conversa (padrão `claude-sonnet-5-5`)."],
         ["`BRIDGE_SECRET`", "Assina as chamadas do addon para a ponte. String longa e aleatória, **a mesma** no addon."],
         ["`DATA_DIR`", "Pasta do banco, ex.: `/data` (monte um **Volume** nela)."],
         ["`PORT`", "O Railway define sozinho; a ponte HTTP escuta nela."],

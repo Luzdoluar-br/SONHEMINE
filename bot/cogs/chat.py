@@ -38,7 +38,10 @@ FALLBACKS_ERRO = [
 class Chat(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
-        self.client = AsyncAnthropic(api_key=config.ANTHROPIC_API_KEY, max_retries=4)
+        # Sem chave a conversa fica desligada (o bot sobe igual); a chave nunca vai para log.
+        self.client = AsyncAnthropic(api_key=config.ANTHROPIC_API_KEY, max_retries=4) if config.ANTHROPIC_API_KEY else None
+        if self.client is None:
+            print("[chat] sem CEREBRO_API_KEY/ANTHROPIC_API_KEY: a conversa da Madotsuki está desligada.")
         self._iniciado_em = discord.utils.utcnow()
         # histórico por (canal_id, autor_id) — DM e canal de servidor tratados igual
         self.historico: dict[tuple[int, int], deque] = defaultdict(
@@ -117,7 +120,11 @@ class Chat(commands.Cog):
 
         embed.add_field(
             name="💬 Chat",
-            value=f"Modelo: `{config.CLAUDE_MODEL}`\nConversas em memória: {len(self.historico)}",
+            value=(
+                f"Modelo: `{config.CLAUDE_MODEL}`\n"
+                f"Chave da IA: {'configurada' if self.client else '⚠️ ausente (conversa desligada)'}\n"
+                f"Conversas em memória: {len(self.historico)}"
+            ),
             inline=False,
         )
         embed.set_footer(text="SONHE • Diagnóstico interno — visível só pra Direção/ANÚBIS")
@@ -197,6 +204,8 @@ class Chat(commands.Cog):
             await message.channel.send(parte)
 
     async def _gerar_resposta(self, chave, texto_novo: str) -> str | None:
+        if self.client is None:
+            return None
         mensagens = [*self.historico[chave], {"role": "user", "content": texto_novo}]
         try:
             resposta = await self.client.messages.create(
