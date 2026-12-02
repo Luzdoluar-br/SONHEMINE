@@ -16,7 +16,7 @@ def _variavel(nome: str) -> str:
     return next((v.strip() for k, v in os.environ.items() if k.strip() == nome and v.strip()), "")
 
 
-BOT_TOKEN = _variavel("BOT_TOKEN") or None
+BOT_TOKEN = _variavel("BOT_TOKEN") or _variavel("DISCORD_TOKEN") or None  # DISCORD_TOKEN = nome usado na Kiza
 # Chave da IA (Anthropic), igual à da Kiza: vale CEREBRO_API_KEY ou ANTHROPIC_API_KEY. Sem chave, só a conversa fica fora do ar
 # (a Madotsuki responde uma frase curta de erro); o resto do bot funciona.
 ANTHROPIC_API_KEY = _variavel("CEREBRO_API_KEY") or _variavel("ANTHROPIC_API_KEY") or None

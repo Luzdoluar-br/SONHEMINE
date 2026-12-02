@@ -7,9 +7,15 @@ Cópia do bot que atende o servidor SONHE (XP, Statz, perfil, Mines, casamento, 
 ## Variáveis (Railway → Variables; nunca commite valores)
 | Variável | Para quê |
 | --- | --- |
-| `BOT_TOKEN` | token do bot Madotsuki |
+| `BOT_TOKEN` (ou `DISCORD_TOKEN`) | token do bot Madotsuki. Sem ele o bot encerra com a mensagem «Falta a variável BOT_TOKEN» |
 | `CEREBRO_API_KEY` (ou `ANTHROPIC_API_KEY`) | conversa da Madotsuki (mesmo esquema da Kiza; se as duas existirem, vale `CEREBRO_API_KEY`) |
-| `CEREBRO_MODELO` | opcional: modelo da conversa (padrão `claude-sonnet-5-5`; `claude-haiku-5-5` é bem mais barato) |
+| `CEREBRO_MODELO` | opcional: modelo da conversa (padrão `claude-sonnet-5-5`; `claude-haiku-5-5` é bem mais barato). Se começar com outra coisa que não `claude-`, vale só para o provedor principal da cadeia |
+| `GOOGLE_API_KEY`, `NVIDIA_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `VERCEL_AI_GATEWAY_KEY` | opcionais: provedores gratuitos da **cadeia de reserva**, o mesmo sistema da Kiza (pasta `cerebro/`). Só entram os que têm chave |
+| `CEREBRO_PROVEDOR`, `CEREBRO_FALLBACKS` | opcionais: provedor principal da cadeia e reservas em ordem (`provedor:modelo,provedor,...`) |
+
+**Como a conversa escolhe quem responde:** a Anthropic vai primeiro (se há chave viva); se falha, entra a cadeia de provedores. Sem chave da Anthropic, a cadeia é o cérebro todo. Sem nenhuma chave, a Madotsuki manda uma frase curta de erro. Chave recusada, limite de uso ou falta de crédito pausam a Anthropic sozinhos, e a cadeia segue.
+
+**Dica (Railway):** para não colar a mesma chave duas vezes, use referência de variável entre serviços do mesmo projeto, por exemplo `GOOGLE_API_KEY=${{NomeDoServiçoDaKiza.GOOGLE_API_KEY}}`.
 | `BRIDGE_SECRET` | assina as chamadas addon → bridge (string longa e aleatória; a mesma no addon) |
 | `DATA_DIR` | pasta do banco, ex.: `/data` (monte um **Volume** nela) |
 | `PORT` | o Railway define sozinho (a bridge HTTP escuta nela) |

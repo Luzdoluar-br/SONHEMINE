@@ -53,6 +53,11 @@ async def on_ready():
 
 
 async def main():
+    if not config.BOT_TOKEN:
+        # Falha clara em vez de TypeError. Só nomes das variáveis, nunca valores.
+        log.error("Falta a variável BOT_TOKEN (ou DISCORD_TOKEN) neste serviço. "
+                  "Railway → serviço → Variables → New Variable → BOT_TOKEN = token do bot Madotsuki.")
+        raise SystemExit(1)
     await database.iniciar()
     async with bot:
         for cog in COGS:

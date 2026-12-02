@@ -123,7 +123,7 @@ SONHEMINE/
         "**Escuta ativa:** reage ao que foi dito antes de mudar de assunto.",
     ])
     g.sec("Quando ela responde")
-    g.p("Quando alguém a **menciona**, **responde** a uma mensagem dela ou manda **DM**. Usa a API da Anthropic direto, com um histórico curto por canal e pessoa guardado **em memória**: se o bot reiniciar, esse histórico zera (não precisa de banco para isso). Sem a chave `ANTHROPIC_API_KEY` a conversa não funciona; o resto do bot continua.")
+    g.p("Quando alguém a **menciona**, **responde** a uma mensagem dela ou manda **DM**. Usa a API da Anthropic direto, com um histórico curto por canal e pessoa guardado **em memória**: se o bot reiniciar, esse histórico zera (não precisa de banco para isso). O sistema é o **mesmo da Kiza**: a Anthropic vai primeiro e, se falhar, entra uma **cadeia de provedores gratuitos** (Google, NVIDIA, Groq, OpenRouter, Vercel), que também assume sozinha se não houver chave da Anthropic. Sem nenhuma chave, ela responde uma frase curta de erro e o resto do bot continua.")
     g.sec("Amizade")
     g.p("Cada troca de mensagem com ela soma **2 pontos de amizade**. Os níveis mostram no `/perfil`:")
     g.tabela(["Pontos", "Nível"], [["0", "Desconhecidos"], ["10", "Conhecidos"], ["50", "Amigos"], ["150", "Amigos de verdade"], ["400", "Melhores amigos"]], [4.0, 12.4])
@@ -268,6 +268,8 @@ python ../ANUBIS/tools/aplicar_servidor.py
         ["`BOT_TOKEN`", "Token do bot Madotsuki."],
         ["`CEREBRO_API_KEY` (ou `ANTHROPIC_API_KEY`)", "A conversa da Madotsuki, no mesmo esquema da Kiza. Se as duas existirem, vale a `CEREBRO_API_KEY`. Sem chave, só a conversa fica desligada."],
         ["`CEREBRO_MODELO`", "Opcional: modelo da conversa (padrão `claude-sonnet-5-5`)."],
+        ["`GOOGLE_API_KEY`, `GROQ_API_KEY`, `NVIDIA_API_KEY`, `OPENROUTER_API_KEY`", "Opcionais: provedores gratuitos da cadeia de reserva (mesmo sistema da Kiza). Só entram os que têm chave."],
+        ["`CEREBRO_PROVEDOR`, `CEREBRO_FALLBACKS`", "Opcionais: provedor principal da cadeia e reservas em ordem."],
         ["`BRIDGE_SECRET`", "Assina as chamadas do addon para a ponte. String longa e aleatória, **a mesma** no addon."],
         ["`DATA_DIR`", "Pasta do banco, ex.: `/data` (monte um **Volume** nela)."],
         ["`PORT`", "O Railway define sozinho; a ponte HTTP escuta nela."],
@@ -315,7 +317,7 @@ python ../ANUBIS/tools/aplicar_servidor.py
     g.cap("Problemas comuns")
     g.tabela(["Sintoma", "Causa provável", "O que fazer"], [
         ["XP e Statz zeraram depois de um deploy", "Sem Volume", "Monte o Volume e defina `DATA_DIR`."],
-        ["A Madotsuki não responde conversa", "Falta `ANTHROPIC_API_KEY` ou o intent Message Content está desligado", "Confira variável e intents."],
+        ["A Madotsuki não responde conversa", "Sem nenhuma chave de IA (Anthropic ou provedores), chave recusada, ou o intent Message Content está desligado", "Mande «Mostre quem você é.» (só a Direção): o campo Cérebro mostra quem está respondendo. Confira variáveis e intents."],
         ["`/vincular` diz que o código não vale", "Passou de 15 minutos ou já foi usado", "Peça um novo `!vincular` no jogo."],
         ["O jogo não fala com o bot", "`BRIDGE_SECRET` diferente, URL errada ou host sem `@minecraft/server-net`", "Confira o segredo, o endereço e o host."],
         ["`/status` mostra offline com o jogo no ar", "O heartbeat do addon não chega", "Confira a ponte; o ping externo por UDP costuma falhar."],

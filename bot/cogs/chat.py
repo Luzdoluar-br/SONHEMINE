@@ -5,20 +5,30 @@ Responde quando: mencionam o bot, respondem a uma mensagem dele, ou mandam DM.
 Usa a API da Anthropic direto (biblioteca `anthropic`), sem framework de agente —
 é só uma chamada simples com histórico curto por canal/usuário, guardado em memória
 (reseta se o bot reiniciar; não precisa de banco de dados pra isso).
+
+Mesmo esquema do cérebro da Kiza: a Anthropic vai primeiro (se há chave viva) e, se não deu, entra a cadeia de
+provedores gratuitos (GOOGLE_API_KEY, NVIDIA_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY... com CEREBRO_PROVEDOR e
+CEREBRO_FALLBACKS). Sem chave Anthropic, a cadeia é o cérebro todo. Sem nada, a Madotsuki manda uma frase curta de erro.
 """
 
 import asyncio
+import os
 import random
 import re
+import time
 from collections import defaultdict, deque
 
+import anthropic
 import discord
-from discord.ext import commands
 from anthropic import AsyncAnthropic
+from discord.ext import commands
 
 import config
 import database
+from cerebro import provedores as provs
 from persona import SYSTEM_PROMPT
+
+RE_TAG_SOLTA = re.compile(r"</?(thinking|think|reasoning)>", re.IGNORECASE)
 
 MAX_HISTORICO = 12  # quantidade de mensagens (usuário+bot) guardadas por conversa
 
@@ -38,15 +48,34 @@ FALLBACKS_ERRO = [
 class Chat(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
-        # Sem chave a conversa fica desligada (o bot sobe igual); a chave nunca vai para log.
+        # Sem chave Anthropic o bot sobe igual (a cadeia de provedores assume, ou a conversa fica desligada); chave nunca vai para log.
         self.client = AsyncAnthropic(api_key=config.ANTHROPIC_API_KEY, max_retries=4) if config.ANTHROPIC_API_KEY else None
-        if self.client is None:
-            print("[chat] sem CEREBRO_API_KEY/ANTHROPIC_API_KEY: a conversa da Madotsuki está desligada.")
+        self._chave_morta = False  # chave recusada: para de tentar até reiniciar (evita martelar a API)
+        self._pausado_ate = 0.0  # limite de uso ou sem crédito: pausa a Anthropic e usa a cadeia
+        self._rot: provs.Roteador | None = None
+        print(f"[chat] cérebro: {self._resumo_cerebro()}")
         self._iniciado_em = discord.utils.utcnow()
         # histórico por (canal_id, autor_id) — DM e canal de servidor tratados igual
         self.historico: dict[tuple[int, int], deque] = defaultdict(
             lambda: deque(maxlen=MAX_HISTORICO)
         )
+
+    def _roteador(self) -> "provs.Roteador | None":
+        """Cadeia de provedores gratuitos a partir das variáveis de ambiente. None se não houver nenhuma chave."""
+        if self._rot is None:
+            cadeia = provs.montar_cadeia(os.environ)
+            self._rot = provs.Roteador(cadeia, os.environ) if cadeia else None
+        return self._rot
+
+    def _resumo_cerebro(self) -> str:
+        """Quem responde, só com nomes (nunca chaves): para o log e para o diagnóstico da Direção."""
+        partes = []
+        if self.client is not None:
+            partes.append("Anthropic (chave recusada)" if self._chave_morta else "Anthropic")
+        rot = self._roteador()
+        if rot is not None:
+            partes += [f"{p.provedor}:{p.modelo}" for p in rot.cadeia if p.provedor not in rot.chave_morta]
+        return ", ".join(partes) or "nenhum (conversa desligada)"
 
     def _deve_responder(self, message: discord.Message) -> bool:
         if message.author.bot:
@@ -122,7 +151,7 @@ class Chat(commands.Cog):
             name="💬 Chat",
             value=(
                 f"Modelo: `{config.CLAUDE_MODEL}`\n"
-                f"Chave da IA: {'configurada' if self.client else '⚠️ ausente (conversa desligada)'}\n"
+                f"Cérebro: {self._resumo_cerebro()}\n"
                 f"Conversas em memória: {len(self.historico)}"
             ),
             inline=False,
@@ -204,9 +233,16 @@ class Chat(commands.Cog):
             await message.channel.send(parte)
 
     async def _gerar_resposta(self, chave, texto_novo: str) -> str | None:
-        if self.client is None:
-            return None
+        """Anthropic primeiro (se há chave viva) e, se não deu, a cadeia de provedores. None = frase curta de erro."""
         mensagens = [*self.historico[chave], {"role": "user", "content": texto_novo}]
+        texto = await self._chamar_anthropic(mensagens)
+        if not texto:
+            texto = await self._chamar_provedores(mensagens)
+        return texto or None
+
+    async def _chamar_anthropic(self, mensagens: list[dict]) -> str | None:
+        if self.client is None or self._chave_morta or time.monotonic() < self._pausado_ate:
+            return None
         try:
             resposta = await self.client.messages.create(
                 model=config.CLAUDE_MODEL,
@@ -214,14 +250,49 @@ class Chat(commands.Cog):
                 system=SYSTEM_PROMPT,
                 messages=mensagens,
             )
+        except (anthropic.AuthenticationError, anthropic.PermissionDeniedError):
+            self._chave_morta = True
+            print("[chat] a chave da Anthropic foi recusada: Anthropic desligada até reiniciar (a cadeia de provedores continua)")
+            return None
+        except anthropic.RateLimitError as e:
+            try:
+                espera = float(e.response.headers.get("retry-after", "60"))
+            except (ValueError, AttributeError):
+                espera = 60.0
+            self._pausado_ate = time.monotonic() + min(max(espera, 5.0), 900.0)
+            print(f"[chat] limite da API da Anthropic: pausando por {espera:.0f}s")
+            return None
+        except anthropic.BadRequestError as e:
+            if "credit" in str(getattr(e, "message", e)).lower():  # crédito acabou também vem como 400
+                self._pausado_ate = time.monotonic() + 1800
+                print("[chat] sem créditos na Anthropic: pausando por 30 min")
+            else:
+                print(f"[chat] pedido recusado pela API da Anthropic: {str(getattr(e, 'message', e))[:200]}")
+            return None
         except Exception as e:
-            print(f"[chat] erro na API da Anthropic: {e}")
+            print(f"[chat] erro na API da Anthropic: {type(e).__name__}: {str(e)[:200]}")
             return None
 
         texto = "".join(
             bloco.text for bloco in resposta.content if getattr(bloco, "type", None) == "text"
         )
-        return texto.strip()
+        return texto.strip() or None
+
+    async def _chamar_provedores(self, mensagens: list[dict]) -> str | None:
+        """Cadeia de provedores (Google, NVIDIA, Groq, OpenRouter...): reserva da Anthropic e, sem chave dela, o cérebro todo."""
+        rot = self._roteador()
+        if rot is None or not rot.cadeia:
+            return None
+        msgs = [{"role": "system", "content": SYSTEM_PROMPT}, *mensagens]
+        try:
+            resp = await rot.completar(msgs, max_tokens=400, temperatura=0.8)
+        except Exception as e:  # a cadeia já trata erro de provedor; isto é só para nunca derrubar a conversa
+            print(f"[chat] erro na cadeia de provedores: {type(e).__name__}: {str(e)[:200]}")
+            return None
+        if resp is None:
+            return None
+        texto = RE_TAG_SOLTA.sub("", provs.RE_PENSAMENTO.sub("", resp.texto)).strip()
+        return texto or None
 
     @staticmethod
     def _quebrar_em_mensagens(texto: str, limite: int = 300) -> list[str]:
