@@ -50,3 +50,9 @@ def test_transcricao_marca_o_autor_e_corta_no_limite():
     assert "[AUTOR DO SONHO] Sonhei com minha avó." in t and "[comentário de Beto] Que bonito." in t
     grande = diario.montar_transcricao("X", [("Ana", True, "a" * 20000)], limite=1000)
     assert len(grande) < 1200 and "cortado por tamanho" in grande
+
+
+def test_persona_nao_despreza_sonhos():
+    import persona
+    p = persona.montar_prompt("padrao")
+    assert "NUNCA diga que sonho é lixo" in p and "NUNCA vira" in p
