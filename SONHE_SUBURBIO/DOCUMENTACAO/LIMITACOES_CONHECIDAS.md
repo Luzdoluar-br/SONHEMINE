@@ -1,6 +1,6 @@
 # Limitações conhecidas
 
-1. **Entrega parcial: 23 de 300 estruturas** (HOUSE 4, SHOP 1, INFRA 4, LIGHT 6, ARCH 4, SPEC 4). As outras categorias estão vazias. A distribuição oficial (45/25/15/20/35/20/35/25/35/15/30) continua sendo a meta; o `build_addon.py` **recusa** montar a versão final enquanto faltar alguma (só `--parcial` monta o que existe).
+1. **Entrega parcial: 38 de 300 estruturas** (inclui o lote 1: HOUSE, SHOP, INFRA, LIGHT, ARCH, SPEC, FURN, VEG e AUX). INST e PLAZA seguem vazias; conferir sempre pelo disco. A distribuição oficial (45/25/15/20/35/20/35/25/35/15/30) continua sendo a meta; o `build_addon.py` **recusa** montar a versão final enquanto faltar alguma (só `--parcial` monta o que existe).
 2. **Nada testado dentro do Minecraft** (ver `RELATORIO_DE_TESTES.md`). Os testes executados são estáticos e com API simulada.
 3. **O servidor dedicado da Mojang foi baixado, mas a execução foi bloqueada** pelo sistema de permissões do ambiente. Com permissão, o plano é: subir o servidor com a Biblioteca, carregar as estruturas com `/structure load`, ler de volta blocos e placas por script e rodar a construção da galeria dentro do motor real.
 4. **Camas simuladas** (lã), **alçapões só fechados**, **sem estandartes, cabeças ou baús com conteúdo** (entidades de bloco não provadas).

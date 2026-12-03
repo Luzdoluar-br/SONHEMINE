@@ -2,7 +2,7 @@
 
 Biblioteca de estruturas do primeiro ambiente de SONHE (Minecraft Bedrock), com add-on e galeria de auditoria.
 
-## Estado: ENTREGA PARCIAL (23 de 300 estruturas)
+## Estado: ENTREGA PARCIAL (38 de 300 estruturas)
 Veja `SONHE_SUBURBIO/DOCUMENTACAO/LIMITACOES_CONHECIDAS.md`. **Nada foi testado dentro do Minecraft ainda.**
 
 * **`ENTREGAS/SONHE_SUBURBIO.mcaddon`**: Biblioteca de estruturas + Catálogo (abrir com o Minecraft para importar).
