@@ -26,6 +26,7 @@ from anthropic import AsyncAnthropic
 from discord import app_commands
 from discord.ext import commands
 
+import conhecimento
 import config
 import database
 import seguranca
@@ -286,7 +287,7 @@ class Chat(commands.Cog):
         try:
             await self._carregar_memoria(chave)
             async with message.channel.typing():
-                resposta = await self._gerar_resposta(chave, texto_com_cargo, contexto)
+                resposta = await self._gerar_resposta(chave, texto_com_cargo, contexto, cargo=cargo, consulta=texto_limpo)
         finally:
             self._ocupados.discard(message.author.id)
 
@@ -317,10 +318,12 @@ class Chat(commands.Cog):
                     await asyncio.sleep(min(len(parte) * 0.02, 1.5))
             await message.channel.send(parte, allowed_mentions=seguranca.NAO_MENCIONAR)
 
-    async def _gerar_resposta(self, chave, texto_novo: str, contexto: str = "padrao") -> str | None:
-        """Anthropic primeiro (se há chave viva) e, se não deu, a cadeia de provedores. None = frase curta de erro."""
+    async def _gerar_resposta(self, chave, texto_novo: str, contexto: str = "padrao", cargo: str = "MEMBRO", consulta: str = "") -> str | None:
+        """Anthropic primeiro (se há chave viva) e, se não deu, a cadeia de provedores. None = frase curta de erro.
+        O prompt leva a persona, o ritmo do canal e o MATERIAL DE CONSULTA do SONHE escolhido para esta pergunta (`conhecimento.py`)."""
         mensagens = [*self.historico[chave], {"role": "user", "content": texto_novo}]
-        prompt = montar_prompt(contexto)
+        anterior = next((m["content"] for m in reversed(self.historico[chave]) if m["role"] == "user"), "")
+        prompt = montar_prompt(contexto, conhecimento.contexto_para(consulta or texto_novo, cargo=cargo, anterior=anterior))
         texto = await self._chamar_anthropic(mensagens, prompt)
         if not texto:
             texto = await self._chamar_provedores(mensagens, prompt)
