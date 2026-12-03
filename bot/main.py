@@ -27,6 +27,7 @@ COGS = [
     "cogs.regras",
     "cogs.tickets",
     "cogs.chat",
+    "cogs.diario",
     "cogs.sugestoes",
     "cogs.economia",
     "cogs.mines",
