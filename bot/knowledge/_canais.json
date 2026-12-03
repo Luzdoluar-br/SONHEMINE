@@ -1,0 +1,245 @@
+{
+ "servidor": "SONHE",
+ "tirado_em": "2026-12-03",
+ "nota": "Só canais visíveis para @everyone. Canais da equipe não entram.",
+ "canais": [
+  {
+   "id": 1533798154036580453,
+   "nome": "🌾˳⌡despertar",
+   "categoria": "𝗗 𝗘 𝗦 𝗣 𝗘 𝗥 𝗧 𝗔 𝗥",
+   "tipo": "text",
+   "topico": "Canal automatico de chegada. So o sistema posta aqui - nao precisa (e nao deve) escrever."
+  },
+  {
+   "id": 1534524827451527399,
+   "nome": "📖˳⌡leia-antes",
+   "categoria": "𝗗 𝗘 𝗦 𝗣 𝗘 𝗥 𝗧 𝗔 𝗥",
+   "tipo": "text",
+   "topico": "Diretrizes da Expedicao. Leia antes de seguir pro resto do servidor."
+  },
+  {
+   "id": 1534524896191844392,
+   "nome": "📼˳⌡novidades",
+   "categoria": "𝗗 𝗘 𝗦 𝗣 𝗘 𝗥 𝗧 𝗔 𝗥",
+   "tipo": "text",
+   "topico": "Registro de atualizacoes do SONHE. Canal so de leitura - updates da equipe ANUBIS."
+  },
+  {
+   "id": 1577713654306971853,
+   "nome": "♊☏-servidores-☏♊",
+   "categoria": "𝗗 𝗘 𝗦 𝗣 𝗘 𝗥 𝗧 𝗔 𝗥",
+   "tipo": "text",
+   "topico": "Todas as comunidades da rede Anúbis."
+  },
+  {
+   "id": 1534524941968343150,
+   "nome": "🚪˳⌡passagem",
+   "categoria": "𝗗 𝗘 𝗦 𝗣 𝗘 𝗥 𝗧 𝗔 𝗥",
+   "tipo": "text",
+   "topico": "Status de acesso ao servidor de Minecraft (endereco/porta). Atualizado pela equipe."
+  },
+  {
+   "id": 1534524996507144252,
+   "nome": "🤝˳⌡faça-parte",
+   "categoria": "𝗗 𝗘 𝗦 𝗣 𝗘 𝗥 𝗧 𝗔 𝗥",
+   "tipo": "text",
+   "topico": "Como ajudar o SONHE a crescer - construcao, ideias, divulgacao, apoio e VIP."
+  },
+  {
+   "id": 1534529010275582133,
+   "nome": "👋˳⌡adeus",
+   "categoria": "𝗗 𝗘 𝗦 𝗣 𝗘 𝗥 𝗧 𝗔 𝗥",
+   "tipo": "text",
+   "topico": "Canal automatico de despedida. So o sistema posta aqui."
+  },
+  {
+   "id": 1534525087254839356,
+   "nome": "📚˳⌡o-que-é-isso",
+   "categoria": "𝗗 𝗘 𝗦 𝗣 𝗘 𝗥 𝗧 𝗔 𝗥",
+   "tipo": "forum",
+   "topico": "FAQ do SONHE. Cada post responde uma pergunta sobre o projeto."
+  },
+  {
+   "id": 1536364174211424256,
+   "nome": "💬˳⌡sala-de-estar",
+   "categoria": "𝗣 𝗔 𝗦 𝗦 𝗔 𝗚 𝗘 𝗠",
+   "tipo": "text",
+   "topico": "Bate-papo aberto da comunidade. Tambem recebe as reacoes de chegada de novos membros."
+  },
+  {
+   "id": 1538219830040076308,
+   "nome": "💬˳⌡chat-mine",
+   "categoria": "𝗣 𝗔 𝗦 𝗦 𝗔 𝗚 𝗘 𝗠",
+   "tipo": "text",
+   "topico": "Conversa sobre o Minecraft da SONHE."
+  },
+  {
+   "id": 1537496944010854521,
+   "nome": "👾˳⌡comandos",
+   "categoria": "𝗣 𝗔 𝗦 𝗦 𝗔 𝗚 𝗘 𝗠",
+   "tipo": "text",
+   "topico": "Use aqui os comandos dos bots."
+  },
+  {
+   "id": 1536364238958760028,
+   "nome": "📺˳⌡estática",
+   "categoria": "𝗣 𝗔 𝗦 𝗦 𝗔 𝗚 𝗘 𝗠",
+   "tipo": "text",
+   "topico": "Canal de off-topic. Memes, ideias aleatorias, o que nao cabe em outro canal."
+  },
+  {
+   "id": 1536364269912727594,
+   "nome": "🖼️˳⌡galeria",
+   "categoria": "𝗣 𝗔 𝗦 𝗦 𝗔 𝗚 𝗘 𝗠",
+   "tipo": "text",
+   "topico": "Galeria de screenshots, arte e conteudo visual do SONHE."
+  },
+  {
+   "id": 1577713667980394581,
+   "nome": "🪪˳⌡apresentações",
+   "categoria": "𝗦 𝗨 𝗕 𝗨 𝗥 𝗕 𝗜 𝗢",
+   "tipo": "text",
+   "topico": "Conte quem você é: o que joga, o que curte, o que sonhou esses dias. Uma mensagem por pessoa."
+  },
+  {
+   "id": 1577713677300269187,
+   "nome": "🎵˳⌡trilha-onírica",
+   "categoria": "𝗦 𝗨 𝗕 𝗨 𝗥 𝗕 𝗜 𝗢",
+   "tipo": "text",
+   "topico": "Músicas que combinam com sonho, subúrbio vazio e fim de tarde. Link e uma frase dizendo por quê."
+  },
+  {
+   "id": 1577713681947689030,
+   "nome": "🎮˳⌡outros-jogos",
+   "categoria": "𝗦 𝗨 𝗕 𝗨 𝗥 𝗕 𝗜 𝗢",
+   "tipo": "text",
+   "topico": "Combine partidas de qualquer jogo, dentro ou fora do Minecraft."
+  },
+  {
+   "id": 1577713687140114543,
+   "nome": "🎲˳⌡statz-e-jogos",
+   "categoria": "𝗦 𝗨 𝗕 𝗨 𝗥 𝗕 𝗜 𝗢",
+   "tipo": "text",
+   "topico": "Statz, níveis e jogos do bot: /daily, /perfil, /mines jogar."
+  },
+  {
+   "id": 1577713692315885618,
+   "nome": "🗳️˳⌡enquetes",
+   "categoria": "𝗦 𝗨 𝗕 𝗨 𝗥 𝗕 𝗜 𝗢",
+   "tipo": "text",
+   "topico": "Pergunte e a comunidade vota. Use o botão + do Discord e escolha Criar enquete."
+  },
+  {
+   "id": 1577713696363249714,
+   "nome": "🎟️˳⌡eventos",
+   "categoria": "𝗦 𝗨 𝗕 𝗨 𝗥 𝗕 𝗜 𝗢",
+   "tipo": "text",
+   "topico": "Eventos da comunidade, avisados pela equipe: noite de jogos, cinema em call, desenho coletivo."
+  },
+  {
+   "id": 1577713701598003302,
+   "nome": "🌙˳⌡papo-com-a-madotsuki",
+   "categoria": "𝗦 𝗨 𝗕 𝗨 𝗥 𝗕 𝗜 𝗢",
+   "tipo": "text",
+   "topico": "Marque a Madotsuki ou responda uma mensagem dela para conversar."
+  },
+  {
+   "id": 1577713673441517729,
+   "nome": "🌙˳⌡diário-de-sonhos",
+   "categoria": "𝗦 𝗨 𝗕 𝗨 𝗥 𝗕 𝗜 𝗢",
+   "tipo": "forum",
+   "topico": "Conte um sonho, real ou inventado. Um post por sonho: título curto e o resto como vier. Nada explícito ou que machuque alguém."
+  },
+  {
+   "id": 1536365242701844491,
+   "nome": "🔊˳⌡Sala de Estar",
+   "categoria": "𝗦 𝗜 𝗟 𝗘 𝗡 𝗖 𝗜 𝗢",
+   "tipo": "voice",
+   "topico": ""
+  },
+  {
+   "id": 1536365288424218825,
+   "nome": "🔊˳⌡expedição-01",
+   "categoria": "𝗦 𝗜 𝗟 𝗘 𝗡 𝗖 𝗜 𝗢",
+   "tipo": "voice",
+   "topico": ""
+  },
+  {
+   "id": 1536365321672466505,
+   "nome": "🔊˳⌡sala-reservada",
+   "categoria": "𝗦 𝗜 𝗟 𝗘 𝗡 𝗖 𝗜 𝗢",
+   "tipo": "voice",
+   "topico": ""
+  },
+  {
+   "id": 1577713707126100108,
+   "nome": "🎮˳⌡jogos",
+   "categoria": "𝗦 𝗜 𝗟 𝗘 𝗡 𝗖 𝗜 𝗢",
+   "tipo": "voice",
+   "topico": ""
+  },
+  {
+   "id": 1577713712108802058,
+   "nome": "🎧˳⌡rádio-onírica",
+   "categoria": "𝗦 𝗜 𝗟 𝗘 𝗡 𝗖 𝗜 𝗢",
+   "tipo": "voice",
+   "topico": ""
+  },
+  {
+   "id": 1536365354299822204,
+   "nome": "🔇˳⌡silêncio",
+   "categoria": "𝗦 𝗜 𝗟 𝗘 𝗡 𝗖 𝗜 𝗢",
+   "tipo": "voice",
+   "topico": ""
+  },
+  {
+   "id": 1536364975961018428,
+   "nome": "🎫˳⌡abrir-registro",
+   "categoria": "𝗔 𝗥 𝗤 𝗨 𝗜 𝗩 𝗢 𝗦",
+   "tipo": "text",
+   "topico": "Abra um ticket/registro privado com a equipe ANUBIS."
+  },
+  {
+   "id": 1536365032428806175,
+   "nome": "🐞˳⌡ocorrências",
+   "categoria": "𝗔 𝗥 𝗤 𝗨 𝗜 𝗩 𝗢 𝗦",
+   "tipo": "text",
+   "topico": "Relate bugs, erros ou comportamentos estranhos do servidor/bot."
+  },
+  {
+   "id": 1536365009792274542,
+   "nome": "📮˳⌡sugestões",
+   "categoria": "𝗔 𝗥 𝗤 𝗨 𝗜 𝗩 𝗢 𝗦",
+   "tipo": "forum",
+   "topico": "Envie sugestoes e ideias pro SONHE. Cada post e uma ideia."
+  },
+  {
+   "id": 1536364561899327568,
+   "nome": "🧭˳⌡coordenadas",
+   "categoria": "𝗘 𝗫  𝗣 𝗘 𝗗 𝗜 𝗖 𝗔 𝗢",
+   "tipo": "text",
+   "topico": "Compartilhe coordenadas de lugares interessantes no mundo do SONHE."
+  },
+  {
+   "id": 1536364586544930846,
+   "nome": "⚔˳⌡conflitos",
+   "categoria": "𝗘 𝗫  𝗣 𝗘 𝗗 𝗜 𝗖 𝗔 𝗢",
+   "tipo": "text",
+   "topico": "Registre conflitos, PvP ou disputas dentro do jogo."
+  },
+  {
+   "id": 1536364616282677298,
+   "nome": "🛒˳⌡trocas",
+   "categoria": "𝗘 𝗫  𝗣 𝗘 𝗗 𝗜 𝗖 𝗔 𝗢",
+   "tipo": "text",
+   "topico": "Espaco pra oferecer e pedir trocas de itens/recursos entre exploradores."
+  },
+  {
+   "id": 1536364536129396747,
+   "nome": "🗺️˳⌡relatórios-de-campo",
+   "categoria": "𝗘 𝗫  𝗣 𝗘 𝗗 𝗜 𝗖 𝗔 𝗢",
+   "tipo": "forum",
+   "topico": "Relatorios de expedicao - registre o que encontrou pelo mundo."
+  }
+ ]
+}

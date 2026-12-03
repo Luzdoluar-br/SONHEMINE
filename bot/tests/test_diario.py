@@ -55,4 +55,4 @@ def test_transcricao_marca_o_autor_e_corta_no_limite():
 def test_persona_nao_despreza_sonhos():
     import persona
     p = persona.montar_prompt("padrao")
-    assert "NUNCA diga que sonho é lixo" in p and "NUNCA vira" in p
+    assert "nunca trata sonho como" in p and "REGRA DE OURO DO TOM" in p

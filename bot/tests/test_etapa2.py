@@ -202,8 +202,8 @@ def mensagem(texto, canal, autor_id=1):
 def preparar_on_message(cog, monkeypatch, resposta="oi.\n@everyone vem"):
     capturado = {}
 
-    async def gerar(chave, texto, contexto="padrao"):
-        capturado.update(chave=chave, texto=texto, contexto=contexto)
+    async def gerar(chave, texto, contexto="padrao", cargo="MEMBRO", consulta=""):
+        capturado.update(chave=chave, texto=texto, contexto=contexto, cargo=cargo, consulta=consulta)
         return resposta
 
     async def nada(*a, **k):
