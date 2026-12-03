@@ -36,6 +36,7 @@ COGS = [
     "cogs.bridge",
     "cogs.setup",
     "cogs.ajuda",
+    "cogs.anubis_ponte",
 ]
 
 _sincronizado = False
