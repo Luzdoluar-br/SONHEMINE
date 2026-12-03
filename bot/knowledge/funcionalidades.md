@@ -22,7 +22,7 @@ Depois de 20 minutos sem mensagem nova num post do #diário-de-sonhos, a Madotsu
 
 ## Ponte com o Minecraft e Auction House
 > estado: planejado · fonte: docs/AUCTION_HOUSE.md e site (estado) · verificado: 2026-12-03 · palavras: leilão, auction house, ah, vender, comprar, mercado, loja, economia, trocas
-A Auction House (leilão) é só **proposta de arquitetura aguardando aprovação**: existem tabelas e comandos de equipe, mas o leilão não está disponível. Ponte com o jogo: ver Minecraft (implementada, não testada).
+A Auction House (leilão) é só **proposta de arquitetura aguardando aprovação**: existem tabelas e comandos de equipe, mas o leilão não está disponível. Hoje não existe venda automática: quem quer trocar itens combina entre jogadores, e o canal para isso é #trocas (na categoria EXPEDIÇÃO, pensado para quando o mundo abrir). Não inventar outros canais ou comandos de comércio. Ponte com o jogo: ver Minecraft (implementada, não testada).
 
 ## O que ainda não existe ou não se sabe
 > estado: desconhecido · fonte: nenhuma · verificado: 2026-12-03 · palavras: evento, eventos, torneio, sorteio, vip, ko-fi, preço, ranking, loja, quando
