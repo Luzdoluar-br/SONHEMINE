@@ -36,7 +36,7 @@ python ../ANUBIS/tools/aplicar_servidor.py --blueprint estrutura/blueprint.json 
 Rodar de novo não duplica nada e não repete mensagens iniciais (o motor reconhece o que já existe).
 
 ## Organização (02/12/2026, plano `estrutura/organizacao.json`)
-Ordem das categorias hoje: **DESPERTAR → PASSAGEM → SUBÚRBIO → SILÊNCIO** (voz) **→ ARQUIVOS** (suporte antigo) **→ EXPEDIÇÃO** (mundo fechado, dorme até abrir) **→ ANUBIS** (equipe) **→ 📦 SOBRAS**.
+Ordem das categorias hoje: **DESPERTAR → PASSAGEM → SUBÚRBIO → SILÊNCIO** (voz) **→ AJUDA** (suporte, antes ARQUIVOS) **→ EXPEDIÇÃO** (mundo fechado, dorme até abrir) **→ ANUBIS** (equipe).  Desde 04/12/2026 a categoria SOBRAS e os canais testes, quadro-geral, arquivo-morto e registros-automáticos foram arquivados na Matriz e retirados.
 
 A categoria nova **📦 SOBRAS** (só a equipe vê) recebeu dois canais sem uso: `🎲˳⌡registros-automáticos` (nunca teve mensagem e qualquer membro podia escrever) e `🗂˳⌡arquivo-morto` (parado desde agosto). Nada foi apagado ou renomeado, e o bot só guarda os ids deles em `config.py` (não usa em código), então segue tudo funcionando.
 

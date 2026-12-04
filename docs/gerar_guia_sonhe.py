@@ -83,7 +83,7 @@ SONHEMINE/
         ["**PASSAGEM**", "Convivência diária.", "sala-de-estar, chat-mine, comandos, estática, galeria, registros-automáticos (movido para SOBRAS)"],
         ["**SUBÚRBIO**", "A vida do servidor **sem precisar do mundo**.", "apresentações, diário-de-sonhos (fórum), trilha-onírica, outros-jogos, statz-e-jogos, enquetes, eventos, papo-com-a-madotsuki"],
         ["**SILÊNCIO**", "Salas de voz.", "Sala de Estar, expedição-01, sala-reservada, jogos, rádio-onírica, silêncio (AFK)"],
-        ["**ARQUIVOS**", "Suporte: tíquetes (Registro), sugestões, ocorrências.", "abrir-registro, sugestões (fórum), ocorrências"],
+        ["**AJUDA**", "Suporte: tíquetes (Registro), sugestões, ocorrências.", "abrir-registro, sugestões (fórum), ocorrências"],
         ["**EXPEDIÇÃO**", "O mundo de Minecraft. **Dorme** até o mundo abrir.", "relatórios-de-campo (fórum), coordenadas, conflitos, trocas"],
         ["**ANUBIS**", "Equipe (privada).", "quadro-geral, moderação, logs, testes, reunião (voz), arquivo-morto (movido para SOBRAS)"],
         ["**SOBRAS**", "Canais sem uso, separados (só a equipe vê). Nada apagado.", "registros-automáticos, arquivo-morto"],

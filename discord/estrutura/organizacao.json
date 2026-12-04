@@ -1,7 +1,7 @@
 {
   "_leia": "Plano da organização do servidor SONHE (ids em vez de nomes). Simule antes com tools/organizar_servidor.py do repositório ANUBIS; o desfazer usa o backup que a aplicação grava.",
   "categorias_em_ordem": [1533797465613144094, 1536364044439785512, 1577713662544847000, 1536365172875075584, 1536364847267057725, 1536364450465189958, 1536365610307428473],
-  "_ordem_nomes": "DESPERTAR, PASSAGEM, SUBÚRBIO, SILÊNCIO (voz), ARQUIVOS (suporte), EXPEDIÇÃO (mundo fechado: dorme até abrir), | equipe: ANUBIS",
+  "_ordem_nomes": "DESPERTAR, PASSAGEM, SUBÚRBIO, SILÊNCIO (voz), AJUDA (suporte), EXPEDIÇÃO (mundo fechado: dorme até abrir), | equipe: ANUBIS",
   "categoria_nova": {"nome": "📦 SOBRAS", "privada": true, "ver_cargos": [1534589369711726794, 1534589402917900318, 1534589426737479901]},
   "mover": [
     {"canal": 1536364297624494170, "para": "nova", "sincronizar": true, "motivo": "canal de registro do sistema sem nenhuma mensagem e aberto para qualquer membro escrever (o bot guarda o id; segue funcionando)"},
